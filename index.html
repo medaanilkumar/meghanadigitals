@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- ── EXPIRY GATE: change the date below each month to extend ── -->
+  <script>
+    (function() {
+      var EXPIRY = new Date('2027-01-01T00:00:00'); // ← update this date every month
+      if (new Date() > EXPIRY) {
+        window.location.replace('/expired.html');
+      }
+    })();
+  </script>
+  <title>Meghana Digitals — Photography Studio | Narasaropet</title>
+  <meta name="description" content="Meghana Digitals — Professional photography & videography studio in Narasaropet, Andhra Pradesh. Portraits, Events, Weddings & Pre-Wedding shoots." />
+  <meta name="keywords" content="photography studio narasaropet, wedding photographer narasaropet, portrait photography andhra pradesh, meghana digitals" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0d0d0d" />
+  <meta property="og:title" content="Meghana Digitals — Photography Studio | Narasaropet" />
+  <meta property="og:description" content="Portraits, Weddings, Events & Videography in Narasaropet, Andhra Pradesh." />
+  <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"PhotographyStudio","name":"Meghana Digitals","url":"","telephone":"+918332839343","address":{"@type":"PostalAddress","addressLocality":"Narasaropet","addressRegion":"Andhra Pradesh","addressCountry":"IN"},"sameAs":["https://www.instagram.com/meghana_digitals","https://www.youtube.com/@meghanadigitals-we1yy"]}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:      #0d0d0d;
+      --bg2:     #111111;
+      --bg3:     #161616;
+      --surface: #1a1a1a;
+      --border:  rgba(255,255,255,0.08);
+      --gold:    #c9a96e;
+      --gold2:   #e8c98a;
+      --white:   #f5f0e8;
+      --muted:   rgba(245,240,232,0.45);
+      --text:    rgba(245,240,232,0.85);
+    }
+    html { scroll-behavior: smooth; font-size: 16px; overflow-x: hidden; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7; overflow-x: hidden;
+      max-width: 100vw;
+    }
+    body.nav-open { overflow: hidden; }
+    *, *::before, *::after { max-width: 100%; }
+
+    /* ── GRAIN ── */
+    .grain {
+      position: fixed; inset: 0; z-index: 1000; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.35;
+    }
+
+    /* ── LOADER ── */
+    #loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--bg);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1.5rem;
+    }
+    #loader .load-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; color: var(--white); letter-spacing: 0.2em;
+      text-transform: uppercase;
+      width: 100%; max-width: 100%; text-align: center;
+      align-self: center; display: block;
+    }
+    .load-bar {
+      width: 160px; height: 1px; background: rgba(255,255,255,0.1);
+      position: relative; overflow: hidden;
+    }
+    .load-bar-fill {
+      position: absolute; left: 0; top: 0; height: 100%;
+      background: var(--gold); width: 0;
+      transition: width 0.1s linear;
+    }
+    .load-pct {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem; letter-spacing: 0.3em;
+      color: var(--muted); text-transform: uppercase;
+    }
+
+    /* ── CURSOR ── */
+    .cursor, .cursor-dot {
+      position: fixed; border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s;
+    }
+    .cursor {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,169,110,0.5);
+      transition: transform 0.15s ease, width 0.2s, height 0.2s, border-color 0.2s;
+    }
+    .cursor-dot {
+      width: 5px; height: 5px;
+      background: var(--gold);
+      transition: transform 0.08s ease;
+    }
+    .cursor.hover { width: 56px; height: 56px; border-color: var(--gold); }
+    @media (hover: none) { .cursor, .cursor-dot { display: none; } }
+
+    /* ── OFFER BANNER ── */
+    .offer-banner {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 600;
+      background: var(--gold); color: var(--bg);
+      text-align: center; padding: 9px 5%;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.08em; display: flex;
+      align-items: center; justify-content: center; gap: 0.8rem;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .offer-banner.hidden { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    .offer-banner a {
+      color: var(--bg); font-weight: 700;
+      border-bottom: 1px solid rgba(62,42,26,0.4);
+      text-decoration: none; white-space: nowrap;
+    }
+    .offer-banner a:hover { border-color: var(--bg); }
+    .offer-close {
+      position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer;
+      color: var(--bg); font-size: 1rem; line-height: 1; opacity: 0.6;
+      transition: opacity 0.2s; padding: 0 4px;
+    }
+    .offer-close:hover { opacity: 1; }
+    body.banner-visible { padding-top: 38px; }
+
+    /* ── SCROLL PROGRESS ── */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 2px;
+      background: var(--gold); width: 0; z-index: 500;
+      transition: width 0.1s linear;
+    }
+    body.banner-visible .scroll-progress { top: 38px; }
+
+    /* ── DARK / LIGHT MODE ── */
+    body.light {
+      --bg:      #faf8f5;
+      --bg2:     #f2ede6;
+      --bg3:     #e8dfd4;
+      --surface: #ffffff;
+      --border:  rgba(62,42,26,0.12);
+      --white:   #1a0f00;
+      --muted:   rgba(62,42,26,0.5);
+      --text:    rgba(62,42,26,0.85);
+    }
+    /* header */
+    body.light header { background: rgba(250,248,245,0.96); border-bottom: 1px solid rgba(62,42,26,0.1); }
+    body.light header.scrolled { background: rgba(250,248,245,0.98); backdrop-filter: blur(12px); }
+    body.light .logo { color: #1a0f00; }
+    body.light .logo span { color: var(--gold); }
+    body.light nav a { color: rgba(62,42,26,0.65); }
+    body.light nav a:hover { color: #1a0f00; }
+    body.light .burger span { background: #1a0f00; }
+    body.light .mob-nav { background: var(--bg2); }
+    body.light .mob-nav a { color: rgba(62,42,26,0.7); }
+    /* offer banner */
+    body.light .offer-banner { background: var(--gold); color: #1a0f00; }
+    /* grain */
+    body.light .grain { opacity: 0.08; }
+    /* hero */
+    body.light .hero-bg { background: linear-gradient(160deg, #2a1800 0%, #3e2a1a 50%, #c9a96e 100%); }
+    body.light .hero-eyebrow { border-color: rgba(201,169,110,0.4); }
+    /* sections */
+    body.light .eyebrow { color: var(--gold); }
+    body.light .section-title { color: #1a0f00; }
+    body.light .section-desc { color: var(--muted); }
+    body.light .divider { background: var(--gold); }
+    /* about */
+    body.light .about-copy p { color: var(--text); }
+    body.light .tl-text { color: var(--muted); }
+    body.light .stat-num { color: #1a0f00; }
+    body.light .stat-lbl { color: var(--muted); }
+    /* services */
+    body.light .service-card { background: #fff; border-color: rgba(62,42,26,0.1); }
+    body.light .service-name { color: #1a0f00; }
+    body.light .service-desc { color: var(--muted); }
+    body.light .service-tags span { color: var(--muted); border-color: rgba(62,42,26,0.15); }
+    body.light .scroll-hint-text { color: var(--muted); }
+    /* gallery */
+    body.light .work-item { background: #f0e8dc; border-color: rgba(62,42,26,0.12); }
+    body.light .work-item-inner { background: linear-gradient(135deg,#e8d8c4,#f5ede0); }
+    /* testimonials */
+    body.light #testimonials { background: var(--bg2); }
+    body.light .t-card { background: #fff; border-color: rgba(62,42,26,0.1); }
+    body.light .t-text { color: var(--muted); }
+    body.light .t-name { color: #1a0f00; }
+    /* process */
+    body.light #process { background: var(--bg3); }
+    body.light .process-title { color: #1a0f00; }
+    body.light .process-desc { color: var(--muted); }
+    /* videos */
+    body.light .yt-placeholder { background: #fff; border-color: rgba(62,42,26,0.15); }
+    body.light .yt-placeholder p { color: var(--muted); }
+    /* quote */
+    body.light .quote-result { background: #fff; border-color: rgba(62,42,26,0.12); }
+    body.light .quote-result h3 { color: var(--gold); }
+    body.light .quote-line { color: var(--muted); border-color: rgba(62,42,26,0.08); }
+    body.light .quote-line span:last-child { color: #1a0f00; }
+    body.light .q-select, body.light .q-input { background: #fff; border-color: rgba(62,42,26,0.15); color: #1a0f00; }
+    body.light .addon-item { background: #fff; border-color: rgba(62,42,26,0.12); }
+    body.light .addon-item label { color: var(--muted); }
+    body.light .q-btn-outline { border-color: rgba(201,169,110,0.5); }
+    /* faq */
+    body.light #faq { background: var(--bg3); }
+    body.light .faq-q { color: #1a0f00; }
+    body.light .faq-a { color: var(--muted); }
+    body.light .faq-item { border-color: rgba(62,42,26,0.1); }
+    /* book / contact */
+    body.light #book { background: var(--bg2); }
+    body.light .contact-map-col h3 { color: #1a0f00; }
+    body.light .contact-detail { color: var(--muted); }
+    body.light .form-group label { color: var(--muted); }
+    body.light .form-group input,
+    body.light .form-group select,
+    body.light .form-group textarea { background: #fff; border-color: rgba(62,42,26,0.15); color: #1a0f00; }
+    /* social bar */
+    body.light .social-bar { background: var(--bg3); border-color: rgba(62,42,26,0.1); }
+    body.light .social-bar h2 { color: #1a0f00; }
+    body.light .social-bar p { color: var(--muted); }
+    /* footer */
+    body.light footer { background: var(--bg2); border-color: rgba(62,42,26,0.1); }
+    body.light footer strong { color: var(--gold); }
+    body.light .footer-links a { color: rgba(62,42,26,0.35); }
+    /* wa toast */
+    body.light .wa-toast { background: #fff; border-color: rgba(62,42,26,0.12); border-left-color: #25d366; }
+    body.light .wa-toast-name { color: #1a0f00; }
+    body.light .wa-toast p { color: var(--muted); }
+    body.light .wa-toast-close { color: rgba(62,42,26,0.4); }
+    body.light .wa-toast-close:hover { color: #1a0f00; }
+    /* loader in light mode */
+    body.light #loader { background: var(--bg); }
+    body.light #loader .load-logo { color: #1a0f00; }
+    body.light .load-pct { color: var(--muted); }
+
+    /* ── THEME TOGGLE BUTTON ── */
+    .theme-toggle {
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer; font-size: 1rem;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover { border-color: var(--gold); transform: rotate(20deg); }
+
+    /* ── BACK TO TOP ── */
+    .scroll-controls {
+      position: fixed; bottom: 96px; right: 24px; z-index: 599;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .back-top, .scroll-bottom {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--gold);
+      border: none;
+      color: #1a0f00;
+      font-size: 1.3rem; font-weight: 700; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; opacity: 0; transform: translateY(16px);
+      box-shadow: 0 4px 20px rgba(201,169,110,0.45);
+      transition: opacity 0.35s, transform 0.35s, background 0.2s, box-shadow 0.2s;
+      pointer-events: none;
+    }
+    .back-top.visible, .scroll-bottom.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .back-top:hover, .scroll-bottom:hover {
+      background: var(--gold2, #e8c98a);
+      box-shadow: 0 6px 28px rgba(201,169,110,0.65);
+      transform: translateY(-2px);
+    }
+    .scroll-bottom { font-size: 1.15rem; }
+    @media (max-width: 600px) {
+      .scroll-controls { bottom: 84px; right: 16px; gap: 6px; }
+      .back-top, .scroll-bottom { width: 44px; height: 44px; font-size: 1.1rem; }
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 400;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 68px;
+      transition: background 0.4s, border-color 0.4s, top 0.35s ease;
+    }
+    header.scrolled {
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    body.banner-visible header { top: 38px; }
+    body.light header.scrolled { background: rgba(242,237,230,0.95); }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; color: var(--white);
+      text-decoration: none; letter-spacing: 0.08em;
+      font-weight: 300;
+    }
+    .logo span { color: var(--gold); }
+    nav ul { display: flex; gap: 2.2rem; list-style: none; }
+    nav a {
+      font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--white); }
+    .nav-cta {
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 600; color: var(--bg) !important;
+      background: var(--gold); padding: 9px 22px; border-radius: 2px;
+      text-decoration: none; transition: background 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--gold2); transform: translateY(-1px); }
+    .burger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+    .burger span {
+      display: block; width: 22px; height: 1.5px;
+      background: var(--white); transition: transform 0.28s, opacity 0.2s;
+    }
+    .burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* mobile drawer */
+    .nav-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6); z-index: 398;
+    }
+    .nav-overlay.open { display: block; }
+    .mob-nav {
+      position: fixed; top: 0; right: 0;
+      width: 75vw; max-width: 300px; height: 100vh;
+      background: var(--bg2); z-index: 399;
+      padding: 90px 0 2rem;
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+      border-left: 1px solid var(--border);
+    }
+    .mob-nav.open { transform: translateX(0); }
+    .mob-nav li { border-bottom: 1px solid var(--border); list-style: none; }
+    .mob-nav a {
+      display: block; padding: 15px 7%;
+      font-size: 0.85rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .mob-nav a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh; position: relative;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 120px 5% 80px;
+      overflow: hidden;
+      width: 100%; box-sizing: border-box;
+    }
+    #hero > * {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 100%;
+      box-sizing: border-box;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(160deg, #1a0f00 0%, #0d0d0d 40%, #0a0a14 100%);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,169,110,0.08) 0%, transparent 70%);
+    }
+    .hero-eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.8rem;
+      border: 1px solid rgba(201,169,110,0.25);
+      padding: 5px 14px; border-radius: 30px;
+      display: inline-block !important;
+      width: auto !important;
+      max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 8vw, 8rem);
+      font-weight: 300; color: var(--white);
+      line-height: 1.15; letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      word-break: break-word; overflow-wrap: break-word;
+    }
+    .hero-title em { color: var(--gold); font-style: italic; }
+    .hero-title .line { display: block; overflow: hidden; padding-top: 0.08em; }
+    .hero-title .line span { display: block; }
+    .hero-sub {
+      font-size: clamp(0.88rem, 3.5vw, 1.05rem);
+      color: var(--muted); max-width: 480px;
+      margin: 0 auto 2.5rem; font-weight: 300; line-height: 1.8;
+    }
+    .hero-actions {
+      position: relative; z-index: 2;
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--bg);
+      padding: 14px 32px; border-radius: 2px;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid rgba(201,169,110,0.4); color: var(--gold);
+      padding: 14px 32px; border-radius: 2px;
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(201,169,110,0.06); transform: translateY(-2px); }
+    .gallery-cta .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center;
+      max-width: 100%; text-align: center; white-space: normal; overflow-wrap: anywhere;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted);
+    }
+    .hero-scroll::before {
+      content: ''; display: block; width: 1px; height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100%{opacity:0.4;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.2)} }
+    .hero-stats {
+      position: relative; z-index: 2;
+      display: flex; gap: 2.5rem; margin-top: 3rem;
+      padding-top: 2rem; border-top: 1px solid var(--border);
+      flex-wrap: wrap; justify-content: center;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; color: var(--white); line-height: 1;
+    }
+    .hero-stat .lbl {
+      font-size: 0.65rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted); margin-top: 4px;
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 5%; }
+    .eyebrow {
+      font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300; color: var(--white);
+      line-height: 1.15; margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3.5rem; gap: 2rem; flex-wrap: wrap;
+    }
+    .section-desc {
+      font-size: 0.9rem; color: var(--muted);
+      max-width: 340px; line-height: 1.8;
+    }
+    .divider {
+      width: 40px; height: 1px; background: var(--gold);
+      margin: 1rem 0 2rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center; max-width: 1100px; margin: 0 auto;
+    }
+    .about-img {
+      background: var(--surface);
+      border-radius: 4px; overflow: hidden; position: relative;
+      border: 1px solid var(--border);
+      min-height: 500px;
+    }
+    .about-img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      position: absolute; inset: 0;
+    }
+    .about-img-inner {
+      width: 100%; height: 100%;
+      background: linear-gradient(145deg, #1a1008, #0d0d0d);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem; opacity: 0.15;
+    }
+    .about-badge {
+      position: absolute; bottom: 20px; right: 20px;
+      background: var(--gold); color: var(--bg);
+      padding: 10px 16px; border-radius: 2px;
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .about-copy p { color: var(--text); margin-bottom: 1.2rem; font-size: 0.95rem; }
+    .timeline { margin-top: 2rem; border-top: 1px solid var(--border); }
+    .tl-row {
+      display: flex; gap: 1.5rem; padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tl-year {
+      font-size: 0.75rem; color: var(--gold);
+      letter-spacing: 0.1em; min-width: 40px; padding-top: 2px;
+    }
+    .tl-text { font-size: 0.85rem; color: var(--muted); }
+    .stat-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: var(--border); border: 1px solid var(--border); border-radius: 4px;
+      overflow: hidden; margin-top: 2.5rem;
+    }
+    .stat-card {
+      background: var(--surface); padding: 1.8rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; color: var(--white); line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 0.68rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted); margin-top: 6px;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg2); overflow: hidden; }
+    .h-scroll-wrap { position: relative; overflow: hidden; }
+    .h-scroll-track {
+      display: flex; gap: 1.5rem;
+      overflow-x: auto; padding-bottom: 1rem; cursor: grab;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .h-scroll-track::-webkit-scrollbar { display: none; }
+    .h-scroll-track:active { cursor: grabbing; }
+    .service-card {
+      flex: 0 0 320px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px; padding: 2.5rem 2rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .service-card:hover { border-color: rgba(201,169,110,0.35); transform: translateY(-4px); }
+    .service-index {
+      font-size: 0.65rem; letter-spacing: 0.2em;
+      color: var(--gold); display: block; margin-bottom: 1.5rem;
+      font-family: 'Inter', monospace;
+    }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 400; color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .service-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+    .service-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .service-tags span {
+      font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+      border: 1px solid var(--border); color: var(--muted);
+      padding: 4px 10px; border-radius: 30px;
+    }
+    .scroll-hint-text {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); margin-top: 1.5rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .scroll-hint-text::after { content: '→'; color: var(--gold); }
+
+    /* ── PORTFOLIO / GALLERY ── */
+    #gallery { background: var(--bg); }
+    .work-grid {
+      columns: 3; gap: 1rem; max-width: 1100px; margin: 0 auto;
+    }
+    .work-item {
+      break-inside: avoid; margin-bottom: 1rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 4px; overflow: hidden; position: relative;
+      cursor: pointer;
+    }
+    .work-item-inner {
+      aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; opacity: 1;
+      background: #0d0d0d;
+      transition: transform 0.5s ease;
+      overflow: hidden;
+    }
+    .work-item-inner img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.5s ease;
+    }
+    .work-item:hover .work-item-inner img { transform: scale(1.04); }
+    .work-item:hover .work-item-inner { transform: none; }
+    .work-item:nth-child(2) .work-item-inner { aspect-ratio: 4/5; }
+    .work-item:nth-child(4) .work-item-inner { aspect-ratio: 4/3; }
+    .work-item:nth-child(6) .work-item-inner { aspect-ratio: 3/4; }
+    .work-item:nth-child(8) .work-item-inner { aspect-ratio: 4/5; }
+    .work-item:nth-child(10) .work-item-inner { aspect-ratio: 4/3; }
+    .work-overlay {
+      position: absolute; inset: 0;
+      background: rgba(13,13,13,0);
+      transition: background 0.3s;
+      display: flex; align-items: flex-end; padding: 1rem;
+    }
+    .work-item:hover .work-overlay { background: rgba(13,13,13,0.65); }
+    .work-overlay-text {
+      font-size: 0.75rem; letter-spacing: 0.1em;
+      color: var(--white); opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s, transform 0.3s;
+      text-transform: uppercase;
+    }
+    .work-item:hover .work-overlay-text { opacity: 1; transform: translateY(0); }
+    .gallery-cta { text-align: center; margin-top: 2.5rem; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--bg2); overflow: hidden; padding-left: 0; padding-right: 0; }
+    #testimonials .section-head { padding: 0 5%; }
+    .marquee-wrap { overflow: hidden; padding: 0.5rem 0; width: 100%; max-width: 100vw; }
+    .marquee-track {
+      display: flex; gap: 1.5rem;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+      will-change: transform;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .t-card {
+      flex: 0 0 320px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px; padding: 2rem;
+      position: relative;
+    }
+    .t-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem; color: var(--gold); opacity: 0.3;
+      line-height: 1; position: absolute; top: 10px; left: 18px;
+    }
+    .t-stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 0.8rem; letter-spacing: 2px; }
+    .t-text { font-size: 0.85rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; }
+    .t-person { display: flex; align-items: center; gap: 0.75rem; }
+    .t-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--gold); color: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+    }
+    .t-name { font-size: 0.82rem; font-weight: 600; color: var(--white); }
+    .t-role { font-size: 0.72rem; color: var(--muted); }
+
+    /* ── PROCESS ── */
+    #process { background: var(--bg3); }
+    .process-row {
+      display: grid; grid-template-columns: 80px 1fr 2fr;
+      gap: 2rem; padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+      max-width: 900px; margin: 0 auto;
+    }
+    .process-row:last-child { border-bottom: none; }
+    .process-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; color: var(--gold); opacity: 0.3;
+      line-height: 1;
+    }
+    .process-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; color: var(--white); padding-top: 0.5rem;
+    }
+    .process-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.8; padding-top: 0.5rem; }
+
+    /* ── VIDEOS ── */
+    #videos { background: var(--bg); }
+
+    /* ── YOUTUBE LIVE GRID ── */
+    .yt-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem; max-width: 1100px; margin: 0 auto;
+    }
+    .yt-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 4px; overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: pointer; text-decoration: none; display: block;
+    }
+    .yt-card:hover { border-color: rgba(201,169,110,0.4); transform: translateY(-4px); }
+    .yt-thumb {
+      position: relative; aspect-ratio: 16/9; overflow: hidden; background: #000;
+    }
+    .yt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+    .yt-card:hover .yt-thumb img { transform: scale(1.04); }
+    .yt-play {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.25); transition: background 0.3s;
+    }
+    .yt-card:hover .yt-play { background: rgba(0,0,0,0.45); }
+    .yt-play svg { width: 48px; height: 48px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6)); }
+    .yt-info { padding: 0.9rem 1rem 1rem; }
+    .yt-title { font-size: 0.85rem; font-weight: 600; color: var(--white); line-height: 1.4; margin-bottom: 0.3rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .yt-date { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; }
+    .yt-loading { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 3rem 0; grid-column: 1/-1; }
+    .yt-footer { text-align: center; margin-top: 2rem; }
+    .yt-footer a {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #ff0000; color: white; text-decoration: none;
+      padding: 11px 26px; border-radius: 2px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; transition: opacity 0.2s;
+    }
+    .yt-footer a:hover { opacity: 0.85; }
+    @media (max-width: 860px) { .yt-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 520px) { .yt-grid { grid-template-columns: 1fr; } }
+
+    /* ── QUOTE ── */
+    #quote { background: var(--bg2); }
+    .quote-wrap {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; max-width: 960px; margin: 0 auto; align-items: start;
+    }
+    .quote-form-col { display: flex; flex-direction: column; gap: 1.2rem; }
+    .q-label {
+      display: block; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.5rem;
+    }
+    .q-select, .q-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px; padding: 12px 14px;
+      font-family: 'Inter', sans-serif; font-size: 0.88rem;
+      color: var(--white); outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+    .q-select:focus, .q-input:focus { border-color: rgba(201,169,110,0.5); }
+    .q-select {
+      appearance: auto;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+    }
+    .q-service-multi { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .select-hint { display: block; margin-top: 0.4rem; color: var(--muted); font-size: 0.7rem; line-height: 1.5; }
+
+    /* ── EVENT TYPE PICKER ── */
+    .event-type-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem;
+    }
+    .event-type-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.3rem; padding: 0.75rem 0.5rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      font-family: 'Inter', sans-serif; font-size: 0.72rem;
+      color: var(--muted); letter-spacing: 0.04em; text-align: center;
+      line-height: 1.3;
+    }
+    .event-type-btn .et-icon { font-size: 1.4rem; line-height: 1; }
+    .event-type-btn:hover { border-color: rgba(201,169,110,0.4); background: rgba(201,169,110,0.05); transform: translateY(-2px); color: var(--text); }
+    .event-type-btn.active { border-color: var(--gold); background: rgba(201,169,110,0.1); color: var(--white); }
+
+    /* ── PACKAGE CARDS ── */
+    .pkg-panel { margin-top: 0.8rem; }
+    .pkg-panel-title {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.6rem;
+    }
+    .pkg-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .pkg-card {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.85rem 1rem; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .pkg-card:hover { border-color: rgba(201,169,110,0.4); background: rgba(201,169,110,0.05); }
+    .pkg-card.selected { border-color: var(--gold); background: rgba(201,169,110,0.1); }
+    .pkg-card input[type="checkbox"] { flex: 0 0 auto; margin-top: 0.2rem; accent-color: var(--gold); width: 16px; height: 16px; cursor: pointer; }
+    .pkg-card-body { flex: 1; min-width: 0; }
+    .pkg-card-name { font-size: 0.82rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+    .pkg-card-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.45; }
+    .pkg-card-price { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--gold); white-space: nowrap; margin-top: 0.1rem; }
+    .pkg-empty { font-size: 0.82rem; color: var(--muted); padding: 0.6rem 0; font-style: italic; }
+    @media (max-width: 600px) { .event-type-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .q-select option { background: var(--bg); color: var(--white); }
+    .addons-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .addon-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 2px; padding: 10px 12px; cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .addon-item:hover { border-color: rgba(201,169,110,0.3); }
+    .addon-item input[type="checkbox"] { accent-color: var(--gold); width: 14px; height: 14px; cursor: pointer; }
+    .addon-item label { font-size: 0.78rem; color: var(--muted); cursor: pointer; line-height: 1.3; }
+    .addon-item label strong { display: block; color: var(--gold); font-size: 0.7rem; }
+    .quote-result {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 4px; padding: 2rem; position: sticky; top: 80px;
+    }
+    .quote-result h3 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--gold); font-size: 1.2rem; margin-bottom: 1.4rem;
+      padding-bottom: 0.8rem; border-bottom: 1px solid var(--border);
+    }
+    .quote-line {
+      display: flex; justify-content: space-between;
+      font-size: 0.82rem; color: var(--muted);
+      padding: 7px 0; border-bottom: 1px solid var(--border); gap: 0.5rem;
+    }
+    .quote-line span:last-child { color: var(--white); font-weight: 500; white-space: nowrap; }
+    .quote-line.empty { color: rgba(245,240,232,0.2); font-style: italic; }
+    .quote-total {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 1rem; padding-top: 0.8rem;
+      border-top: 1px solid rgba(201,169,110,0.3);
+    }
+    .quote-total span:first-child { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .quote-total span:last-child {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--gold); font-size: 2rem; font-weight: 300;
+    }
+    .quote-note { margin-top: 0.8rem; font-size: 0.72rem; color: rgba(245,240,232,0.25); line-height: 1.5; }
+    .quote-actions { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.2rem; }
+    .q-btn {
+      display: block; width: 100%; text-align: center;
+      padding: 12px; border-radius: 2px;
+      font-weight: 600; font-size: 0.75rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; border: none; transition: opacity 0.2s, transform 0.15s;
+    }
+    .q-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .q-btn-primary { background: var(--gold); color: var(--bg); }
+    .q-btn-outline { background: transparent; border: 1px solid rgba(201,169,110,0.35); color: var(--gold); }
+    #quoteSentMsg { display:none; text-align:center; font-size:0.78rem; padding: 6px 0; font-weight:600; }
+    .official-quote {
+      max-width: 1100px; margin: 3rem auto 0; padding: 2rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+    }
+    .official-quote h3 {
+      font-family: 'Cormorant Garamond', serif; color: var(--gold);
+      font-size: 1.55rem; font-weight: 400; margin-bottom: 1.2rem;
+    }
+    .quote-package-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; }
+    .quote-package { padding: 0.9rem 0; border-bottom: 1px solid var(--border); }
+    .quote-package h4 { color: var(--white); font-size: 0.95rem; margin-bottom: 0.35rem; }
+    .quote-package p { color: var(--muted); font-size: 0.78rem; line-height: 1.7; }
+    .quote-terms {
+      margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid rgba(201,169,110,0.35);
+      color: var(--muted); font-size: 0.78rem; line-height: 1.8;
+    }
+    .quote-terms strong { color: var(--gold); }
+    .quote-contact { margin-top: 1rem; color: var(--white); font-size: 0.9rem; }
+    .quote-contact a { color: var(--gold); text-decoration: none; }
+
+    /* ── FAQ ── */
+    #faq { background: var(--bg3); }
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 0; background: none; border: none; cursor: pointer;
+      text-align: left; color: var(--white);
+      font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 500;
+      gap: 1rem;
+    }
+    .faq-q .faq-icon {
+      width: 22px; height: 22px; border: 1px solid var(--border);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: var(--gold); font-size: 1rem;
+      transition: transform 0.3s, background 0.2s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: rgba(201,169,110,0.1); }
+    .faq-a {
+      font-size: 0.85rem; color: var(--muted); line-height: 1.8;
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding-bottom: 1.2rem; }
+
+    /* ── CONTACT / BOOK ── */
+    #book { background: var(--bg2); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; max-width: 1060px; margin: 0 auto; align-items: start;
+    }
+    .contact-map-col h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: var(--white); margin-bottom: 0.4rem;
+    }
+    .contact-map-col p { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
+    .map-frame {
+      width: 100%; border-radius: 4px; overflow: hidden;
+      border: 1px solid var(--border); aspect-ratio: 4/3;
+    }
+    .map-frame iframe { width: 100%; height: 100%; border: none; display: block; }
+    .map-link {
+      display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.8rem;
+      padding: 10px 16px; border: 1px solid rgba(201,169,110,0.4);
+      color: var(--gold); text-decoration: none; border-radius: 2px;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .map-link:hover { background: rgba(201,169,110,0.1); border-color: var(--gold); transform: translateY(-1px); }
+    .contact-detail {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      margin-top: 1rem; font-size: 0.82rem; color: var(--muted);
+    }
+    .contact-detail .icon { flex-shrink: 0; margin-top: 2px; }
+    .contact-detail a { color: var(--gold); text-decoration: none; }
+    .contact-detail a:hover { text-decoration: underline; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 2px; padding: 11px 14px;
+      font-family: 'Inter', sans-serif; font-size: 0.88rem;
+      color: var(--white); outline: none; transition: border-color 0.2s;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: rgba(201,169,110,0.5); }
+    .form-group select option { background: var(--bg); }
+    .form-group textarea { min-height: 110px; resize: vertical; }
+    .form-group.full { grid-column: 1/-1; }
+    .form-submit {
+      align-self: flex-start;
+      background: var(--gold); color: var(--bg);
+      border: none; padding: 13px 32px; border-radius: 2px;
+      font-weight: 600; font-size: 0.78rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.2s, transform 0.15s;
+    }
+    .form-submit:hover { background: var(--gold2); transform: translateY(-1px); }
+    #formMsg { display:none; font-size:0.82rem; font-weight:600; padding:8px 0; }
+
+    /* ── SOCIAL BAR ── */
+    .social-bar {
+      background: var(--bg3); padding: 60px 5%; text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .social-bar h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; color: var(--white); font-weight: 300; margin-bottom: 0.4rem;
+    }
+    .social-bar p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.8rem; }
+    .social-icons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 11px 22px; border-radius: 2px;
+      text-decoration: none; font-weight: 600; font-size: 0.78rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .social-btn:hover { transform: translateY(-2px); opacity: 0.88; }
+    .social-btn.insta { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: white; }
+    .social-btn.yt { background: #ff0000; color: white; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg); color: var(--muted);
+      text-align: center; padding: 32px 5%;
+      font-size: 0.78rem; border-top: 1px solid var(--border);
+    }
+    footer strong { color: var(--gold); }
+    .footer-links { display: flex; gap: 1.5rem; justify-content: center; margin-top: 0.8rem; flex-wrap: wrap; }
+    .footer-links a { color: rgba(245,240,232,0.25); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.08em; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed; bottom: 24px; right: 20px; z-index: 600;
+      display: flex; align-items: center; gap: 0;
+      cursor: pointer; user-select: none;
+    }
+    .wa-bubble {
+      background: #25d366; color: white;
+      border-radius: 50px;
+      height: 56px;
+      padding: 0 20px 0 16px;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      flex-shrink: 0; position: relative;
+      white-space: nowrap;
+    }
+    .wa-bubble:hover { transform: translateY(-3px); background: #20c45a; box-shadow: 0 10px 32px rgba(37,211,102,0.65); }
+    .wa-bubble svg { flex-shrink: 0; }
+    .wa-bubble-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem; font-weight: 700;
+      color: white; letter-spacing: 0.02em;
+    }
+    .wa-bubble::after {
+      content: ''; position: absolute;
+      inset: 0; border-radius: 50px;
+      border: 2px solid #25d366;
+      animation: waPulse 2.5s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes waPulse { 0%{transform:scale(1);opacity:.5} 100%{transform:scale(1.12);opacity:0} }
+    @media (max-width: 600px) {
+      .wa-bubble { height: 52px; padding: 0 16px 0 14px; }
+      .wa-bubble-label { font-size: 0.8rem; }
+    }
+    .wa-toast {
+      position: fixed; bottom: 100px; right: 20px; z-index: 601;
+      background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 18px 18px 16px; width: 270px;
+      display: none; flex-direction: column; gap: 12px;
+      border-left: 4px solid #25d366;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+    }
+    .wa-toast.show { display: flex; }
+    .wa-toast-head {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 0.9rem; color: #fff;
+    }
+    .wa-toast-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: #25d366; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .wa-toast-info { display: flex; flex-direction: column; }
+    .wa-toast-name { font-size: 0.88rem; font-weight: 700; color: #fff; }
+    .wa-toast-status { font-size: 0.7rem; color: #25d366; }
+    .wa-toast p { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.6; margin: 0; }
+    .wa-toast a {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: #25d366; color: white;
+      font-size: 0.82rem; font-weight: 700; padding: 12px 16px;
+      border-radius: 10px; text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .wa-toast a:hover { background: #20c45a; transform: translateY(-1px); }
+    .wa-toast-close {
+      position: absolute; top: 12px; right: 14px;
+      font-size: 1rem; color: rgba(255,255,255,0.4); cursor: pointer;
+      background: none; border: none; line-height: 1;
+      transition: color 0.2s;
+    }
+    .wa-toast-close:hover { color: #fff; }
+
+    /* ── TOAST NOTIFICATIONS ── */
+    #toastContainer {
+      position: fixed; bottom: 24px; left: 20px; z-index: 9990;
+      display: flex; flex-direction: column; gap: 10px;
+      pointer-events: none;
+      align-items: flex-start;
+    }
+    .toast {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px 12px 12px;
+      min-width: 280px; max-width: 340px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+      pointer-events: auto;
+      transform: translateX(-120%); opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.2,0,0,1), opacity 0.35s;
+    }
+    .toast.show { transform: translateX(0); opacity: 1; }
+    /* system toasts */
+    .toast.toast-success { border-left: 3px solid var(--gold); }
+    .toast.toast-error   { border-left: 3px solid #e87070; }
+    .toast.toast-info    { border-left: 3px solid #5baad8; }
+    .toast-icon { font-size: 1.05rem; line-height: 1; flex-shrink: 0; }
+    .toast-body { flex: 1; min-width: 0; }
+    .toast-title { font-size: 0.8rem; font-weight: 700; color: var(--white); margin-bottom: 1px; }
+    .toast-msg   { font-size: 0.74rem; color: var(--muted); line-height: 1.45; }
+    .toast-close {
+      background: none; border: none; cursor: pointer;
+      font-size: 0.8rem; color: var(--muted); line-height: 1;
+      padding: 0 2px; flex-shrink: 0;
+      transition: color 0.2s;
+    }
+    .toast-close:hover { color: var(--white); }
+
+    /* ── BOOKING ACTIVITY TOAST ── */
+    .toast-booking {
+      display: flex; align-items: center; gap: 11px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px 14px 11px 11px;
+      min-width: 280px; max-width: 340px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+      pointer-events: auto;
+      transform: translateX(-120%); opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.2,0,0,1), opacity 0.35s;
+      position: relative;
+    }
+    .toast-booking.show { transform: translateX(0); opacity: 1; }
+    .tb-avatar {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600; color: var(--bg);
+      letter-spacing: 0;
+    }
+    .tb-body { flex: 1; min-width: 0; }
+    .tb-name {
+      font-size: 0.82rem; font-weight: 700; color: var(--white);
+      margin-bottom: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .tb-detail {
+      font-size: 0.73rem; color: var(--muted); line-height: 1.4;
+    }
+    .tb-detail strong { color: var(--gold); font-weight: 600; }
+    .tb-meta {
+      font-size: 0.67rem; color: var(--muted); margin-top: 3px;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .tb-meta::before { content: '📍'; font-size: 0.65rem; }
+    .tb-badge {
+      position: absolute; top: 10px; right: 12px;
+      font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.7;
+    }
+    .tb-progress {
+      position: absolute; bottom: 0; left: 0; height: 2px;
+      background: var(--gold); border-radius: 0 0 0 14px;
+      width: 100%;
+      transform-origin: left;
+      animation: tbShrink 5s linear forwards;
+    }
+    @keyframes tbShrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+    body.light .toast,
+    body.light .toast-booking {
+      background: #fff; border-color: rgba(62,42,26,0.12);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    }
+    body.light .tb-name,
+    body.light .toast-title { color: #1a0f00; }
+    body.light .tb-detail,
+    body.light .tb-meta,
+    body.light .toast-msg { color: rgba(62,42,26,0.55); }
+    body.light .toast-close { color: rgba(62,42,26,0.35); }
+    body.light .toast-close:hover { color: #1a0f00; }
+
+    @media (max-width: 600px) {
+      #toastContainer { bottom: 90px; left: 12px; right: 12px; }
+      .toast, .toast-booking { min-width: 0; max-width: 100%; }
+    }
+
+    /* ── REVEAL ANIMATIONS ── */
+    .reveal { opacity: 0; transform: translateY(30px); }
+
+    /* ── TABLET (≤900px) ── */
+    @media (max-width: 900px) {
+      nav ul, .nav-cta { display: none; }
+      .burger { display: flex; }
+      .about-grid, .contact-grid, .quote-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-img { aspect-ratio: 16/9; }
+      .quote-result { position: static; }
+      .addons-grid { grid-template-columns: 1fr 1fr; }
+      .work-grid { columns: 2; }
+      .process-row { grid-template-columns: 50px 1fr; }
+      .process-desc { grid-column: 2; }
+      .form-row { grid-template-columns: 1fr; }
+      .map-frame { aspect-ratio: 16/9; }
+      .section-head { flex-direction: column; align-items: flex-start; }
+      .hero-stats { gap: 1.5rem; }
+      /* stat grid 2 cols already fine */
+    }
+
+    /* ── MOBILE SAFETY LAYER ── */
+    @media (max-width: 900px) {
+      html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+      header, section, footer, .social-bar { min-width: 0; }
+      header { padding-left: max(16px, 5vw); padding-right: max(16px, 5vw); }
+      header > * { min-width: 0; }
+      header .logo { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      header > div[style] { flex: 0 0 auto; }
+      .section-head > *, .about-grid > *, .quote-wrap > *, .contact-grid > *,
+      .form-row > *, .process-row > *, .hero-actions > * { min-width: 0; max-width: 100%; }
+      .section-title, .section-desc, .about-copy p, .tl-text, .process-desc,
+      .service-desc, .t-text, .faq-q, .faq-a, .contact-detail, .quote-line,
+      .form-group, .yt-placeholder p { overflow-wrap: anywhere; word-break: normal; }
+      input, select, textarea, button { max-width: 100%; }
+      .map-frame iframe { max-width: none; }
+      .h-scroll-track { max-width: 100%; overscroll-behavior-x: contain; }
+      .marquee-wrap { max-width: 100%; }
+      .wa-float { max-width: calc(100vw - 32px); right: 16px; }
+    }
+
+    /* ── MOBILE (≤600px) ── */
+    @media (max-width: 600px) {
+      /* layout */
+      section { padding: 60px 5%; }
+      #testimonials { padding-left: 0; padding-right: 0; }
+
+      /* hero */
+      #hero { padding: 100px 5% 70px; text-align: center; }
+      .hero-title { font-size: clamp(2.6rem, 11vw, 3.6rem); line-height: 1.1; }
+      .hero-eyebrow { font-size: 0.6rem; letter-spacing: 0.2em; padding: 5px 14px; }
+      .hero-sub { font-size: 0.88rem; }
+      .hero-actions { flex-direction: column; align-items: center; gap: 0.75rem; }
+      .btn-primary, .btn-outline { width: 100%; max-width: 280px; text-align: center; }
+      .gallery-cta { width: 100%; }
+      .gallery-cta .btn-outline { width: 100%; max-width: 100%; padding-left: 14px; padding-right: 14px; line-height: 1.45; }
+      .hero-stats { gap: 1.2rem; padding-top: 1.5rem; margin-top: 2rem; }
+      .hero-stat .num { font-size: 1.6rem; }
+
+      /* services */
+      .service-card { flex: 0 0 280px; }
+
+      /* gallery */
+      .work-grid { columns: 1; }
+
+      /* process */
+      .process-row { grid-template-columns: 1fr; gap: 0.4rem; padding: 1.5rem 0; }
+      .process-num { font-size: 1.8rem; opacity: 0.25; }
+      .process-title { font-size: 1.1rem; }
+      .process-desc { grid-column: auto; }
+
+      /* quote */
+      .addons-grid { grid-template-columns: 1fr; }
+      .quote-result h3 { font-size: 1rem; }
+      .quote-total span:last-child { font-size: 1.6rem; }
+
+      /* book form */
+      .form-group.full { grid-column: 1; }
+
+      /* testimonials */
+      .t-card { flex: 0 0 280px; }
+
+      /* wa toast full width on very small screens */
+      .wa-toast { width: calc(100vw - 48px); right: 24px; }
+
+      /* footer */
+      .footer-links { gap: 1rem; }
+
+      /* Keep fixed UI from covering content on phones. */
+      body.banner-visible { padding-top: 0; }
+      .offer-banner {
+        position: relative; width: 100%; min-height: 42px; height: auto;
+        padding: 9px 42px 9px 12px; gap: 0.35rem;
+        flex-wrap: wrap; line-height: 1.35; font-size: 0.68rem;
+      }
+      .offer-close { right: 10px; }
+      body.banner-visible header { top: 0; }
+      .scroll-progress, body.banner-visible .scroll-progress { top: 0; }
+      header { height: 60px; padding-left: 16px; padding-right: 16px; position: relative; }
+      header .logo {
+        position: absolute; left: 50%; transform: translateX(-50%);
+        width: max-content; max-width: calc(100% - 132px);
+        text-align: center; font-size: 1.08rem; letter-spacing: 0.04em;
+      }
+      header > div[style] {
+        position: absolute; right: 56px; top: 14px;
+        display: flex !important; align-items: center; gap: 0;
+      }
+      .theme-toggle { width: 32px; height: 32px; font-size: 0.9rem; }
+      .burger {
+        position: absolute; right: 16px; top: 16px; width: 28px; height: 28px;
+        margin: 0; align-items: center; justify-content: center;
+      }
+      #hero { min-height: calc(100svh - 42px); min-height: calc(100dvh - 42px); padding: 92px 16px 68px; }
+      .hero-eyebrow { max-width: 100%; white-space: normal; line-height: 1.35; }
+      .hero-title { max-width: 100%; font-size: clamp(2.25rem, 12vw, 3.5rem); }
+      .hero-sub { max-width: 34rem; }
+      .hero-stats { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+      .hero-stat { min-width: 0; }
+      section { padding-left: 16px; padding-right: 16px; }
+      .about-grid, .quote-wrap, .contact-grid { width: 100%; }
+      .about-img { width: 100%; }
+      .stat-card { padding: 1.2rem 0.6rem; }
+      .service-card { flex-basis: min(280px, calc(100vw - 48px)); }
+      .work-grid { width: 100%; }
+      .work-overlay-text { opacity: 1; transform: none; }
+      .t-card { flex-basis: min(280px, calc(100vw - 40px)); }
+      /* Testimonial cards must never be cropped by the desktop marquee on phones. */
+      #testimonials .marquee-wrap { overflow: visible; padding: 0 16px; }
+      #testimonials .marquee-track {
+        width: 100%; display: grid; grid-template-columns: minmax(0, 1fr);
+        gap: 1rem; animation: none; transform: none; padding: 0;
+      }
+      #testimonials .t-card {
+        width: 100%; min-width: 0; max-width: 100%; flex: none;
+      }
+      #testimonials .t-card:nth-child(n+6) { display: none; }
+      .process-row { width: 100%; }
+      .addons-grid { gap: 0.5rem; }
+      .addon-item { min-width: 0; padding: 9px 8px; }
+      .addon-item label { overflow-wrap: anywhere; }
+      .quote-result { padding: 1.25rem; }
+      .official-quote { padding: 1.25rem; margin-top: 2rem; }
+      .quote-package-grid { grid-template-columns: 1fr; gap: 0.25rem; }
+      .service-checklist { grid-template-columns: 1fr; max-height: 420px; }
+      .quote-line { align-items: flex-start; }
+      .quote-line span:first-child { min-width: 0; }
+      .quote-total span:last-child { white-space: nowrap; }
+      .form-submit { width: 100%; }
+      .map-frame { width: 100%; aspect-ratio: 4 / 3; }
+      .social-btn { max-width: 100%; }
+      .wa-float { bottom: max(16px, env(safe-area-inset-bottom)); right: 16px; }
+      .wa-bubble { max-width: calc(100vw - 32px); }
+      .wa-toast { bottom: 84px; right: 16px; width: calc(100vw - 32px); max-width: 320px; }
+      .scroll-controls { bottom: 84px; right: 16px; }
+      footer { padding-left: 16px; padding-right: 16px; }
+    }
+
+    @media (max-width: 360px) {
+      header .logo { font-size: 0.98rem; max-width: calc(100% - 128px); }
+      header > div[style] { right: 52px; }
+      .burger { right: 12px; }
+      header { padding-left: 12px; padding-right: 12px; }
+      .hero-title { font-size: 2.15rem; }
+      .hero-stats { gap: 0.65rem; }
+      .hero-stat .num { font-size: 1.45rem; }
+      .hero-stat .lbl { font-size: 0.58rem; letter-spacing: 0.12em; }
+      .addon-item { display: block; }
+      .addon-item input { margin-right: 0.25rem; vertical-align: middle; }
+      .addon-item label { display: inline; }
+    }
+  </style>
+</head>
+<body>
+  <!-- OFFER BANNER -->
+  <div class="offer-banner" id="offerBanner">
+    🎉 Book before <strong>Dec 31</strong> — get <strong>20% off</strong> Wedding Photography!
+    <a href="#book">Book Now →</a>
+    <button class="offer-close" onclick="closeBanner()" aria-label="Close">✕</button>
+  </div>
+
+  <div class="grain"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- BACK TO TOP -->
+  <div class="scroll-controls" aria-label="Page navigation">
+    <button type="button" class="scroll-bottom" id="scrollBottom" onclick="scrollPageDown()" aria-label="Scroll down one screen" title="Scroll down">↓</button>
+    <button type="button" class="back-top" id="backTop" onclick="scrollPageTop()" aria-label="Back to top" title="Back to top">↑</button>
+  </div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="load-logo">Meghana Digitals</div>
+    <div class="load-bar"><div class="load-bar-fill" id="loadBarFill"></div></div>
+    <div class="load-pct" id="loadPct">0%</div>
+  </div>
+
+  <!-- MOBILE OVERLAY + DRAWER -->
+  <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
+  <ul class="mob-nav" id="mobNav">
+    <li><a href="#about">Studio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#quote">Get Quote</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#book">Book Now</a></li>
+  </ul>
+
+  <!-- HEADER -->
+  <header id="header">
+    <a href="#hero" class="logo">Meghana <span>Digitals</span></a>
+    <nav>
+      <ul>
+        <li><a href="#about">Studio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#quote">Quote</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;align-items:center;gap:0.75rem;">
+      <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Switch to light mode" title="Toggle dark/light mode">☀️</button>
+      <a href="#book" class="nav-cta">Book Now</a>
+    </div>
+    <div class="burger" id="burger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg" style="background-image:url('images1/WhatsApp Image 2026-09-17 at 11.21.21 AM (6).jpeg'); background-size:cover; background-position:center top;"></div>
+    <span class="hero-eyebrow">Narasaropet · Andhra Pradesh · Est. 2007</span>
+    <h1 class="hero-title">
+      <span class="line"><span>Capturing</span></span>
+      <span class="line"><span><em>Moments</em></span></span>
+      <span class="line"><span>That Last.</span></span>
+    </h1>
+    <p class="hero-sub">Portraits, weddings, events & videography — shot with care, delivered with artistry.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn-primary">Book a Session</a>
+      <a href="#gallery" class="btn-outline">View Gallery</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">500+</div><div class="lbl">Weddings</div></div>
+      <div class="hero-stat"><div class="num">1000+</div><div class="lbl">Portraits</div></div>
+      <div class="hero-stat"><div class="num">5★</div><div class="lbl">Rated</div></div>
+      <div class="hero-stat"><div class="num">19+</div><div class="lbl">Years</div></div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <img src="images1/WhatsApp Image 2026-09-17 at 11.21.21 AM (5).jpeg" alt="Bride portrait with light rays — Meghana Digitals" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />
+        <div class="about-badge">Since 2007</div>
+      </div>
+      <div class="about-copy reveal">
+        <span class="eyebrow">The Studio</span>
+        <h2 class="section-title">A studio built on <em>light</em> and trust.</h2>
+        <div class="divider"></div>
+        <p>At Meghana Digitals, we believe every photograph holds a lifetime of emotion. Based in the heart of Narasaropet, Andhra Pradesh, we create imagery that you will treasure forever.</p>
+        <p>From intimate portraits to grand wedding celebrations, our lens finds beauty in every fleeting moment — crafting images and films that tell your unique story with warmth and artistry.</p>
+        <div class="timeline">
+          <div class="tl-row"><div class="tl-year">2007</div><div class="tl-text">Meghana Digitals opens in Narasaropet.</div></div>
+          <div class="tl-row"><div class="tl-year">2009</div><div class="tl-text">Builds a trusted local client base through portraits and family celebrations.</div></div>
+          <div class="tl-row"><div class="tl-year">2011</div><div class="tl-text">Expands creative coverage for birthdays, engagements and traditional functions.</div></div>
+          <div class="tl-row"><div class="tl-year">2013</div><div class="tl-text">Grows the studio’s wedding photography and album services.</div></div>
+          <div class="tl-row"><div class="tl-year">2015</div><div class="tl-text">Introduces more candid photography and story-led event coverage.</div></div>
+          <div class="tl-row"><div class="tl-year">2017</div><div class="tl-text">Strengthens its team and expands service across celebrations in the region.</div></div>
+          <div class="tl-row"><div class="tl-year">2020</div><div class="tl-text">Expands into full wedding & event coverage.</div></div>
+          <div class="tl-row"><div class="tl-year">2022</div><div class="tl-text">Crosses 500 weddings. Adds videography & reels.</div></div>
+          <div class="tl-row"><div class="tl-year">2024</div><div class="tl-text">Continues creating wedding films, portraits and complete event stories.</div></div>
+          <div class="tl-row"><div class="tl-year">Now</div><div class="tl-text">1000+ portraits, 5★ rated, powered by word of mouth.</div></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-num">500+</div><div class="stat-lbl">Weddings</div></div>
+          <div class="stat-card"><div class="stat-num">1000+</div><div class="stat-lbl">Portraits</div></div>
+          <div class="stat-card"><div class="stat-num">5★</div><div class="stat-lbl">Rating</div></div>
+          <div class="stat-card"><div class="stat-num">19+</div><div class="stat-lbl">Years</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">What We Shoot</span>
+        <h2 class="section-title">Six ways to work <em>with us.</em></h2>
+      </div>
+      <p class="section-desc">Drag or scroll to explore all services.</p>
+    </div>
+    <div class="h-scroll-wrap">
+      <div class="h-scroll-track" id="servicesTrack">
+        <div class="service-card">
+          <span class="service-index">01 / 06</span>
+          <h3 class="service-name">Portrait Sessions</h3>
+          <p class="service-desc">One-on-one sessions built around how you naturally look and feel — not forced poses. Great for headshots, profiles and milestones.</p>
+          <div class="service-tags"><span>Headshots</span><span>Profile</span><span>Milestones</span></div>
+        </div>
+        <div class="service-card">
+          <span class="service-index">02 / 06</span>
+          <h3 class="service-name">Wedding Photography</h3>
+          <p class="service-desc">Full-day wedding coverage from pre-bridal to the final dance — every emotional moment beautifully preserved.</p>
+          <div class="service-tags"><span>Candid</span><span>Traditional</span><span>Full-Day</span></div>
+        </div>
+        <div class="service-card">
+          <span class="service-index">03 / 06</span>
+          <h3 class="service-name">Events Coverage</h3>
+          <p class="service-desc">Corporate events, birthdays, engagements and family gatherings — we document every celebration with care.</p>
+          <div class="service-tags"><span>Corporate</span><span>Birthdays</span><span>Engagement</span></div>
+        </div>
+        <div class="service-card">
+          <span class="service-index">04 / 06</span>
+          <h3 class="service-name">Videography & Films</h3>
+          <p class="service-desc">Cinematic wedding films and event highlight reels that replay every moment exactly as it felt on the day.</p>
+          <div class="service-tags"><span>Films</span><span>Highlights</span><span>Reels</span></div>
+        </div>
+        <div class="service-card">
+          <span class="service-index">05 / 06</span>
+          <h3 class="service-name">Pre-Wedding Shoots</h3>
+          <p class="service-desc">Creative, story-driven pre-wedding sessions at stunning locations to celebrate your love before the big day.</p>
+          <div class="service-tags"><span>Locations</span><span>Concept</span><span>Couple</span></div>
+        </div>
+        <div class="service-card">
+          <span class="service-index">06 / 06</span>
+          <h3 class="service-name">Baby & Maternity</h3>
+          <p class="service-desc">Tender, artistic sessions that mark the most precious milestones — bump to baby and everything in between.</p>
+          <div class="service-tags"><span>Newborn</span><span>Maternity</span><span>Family</span></div>
+        </div>
+      </div>
+      <div class="scroll-hint-text">Drag to explore</div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Selected Work</span>
+        <h2 class="section-title">From the studio <em>floor.</em></h2>
+      </div>
+      <p class="section-desc">A glimpse of the frames we've made — every story told whole.</p>
+    </div>
+    <div class="work-grid reveal">
+      <div class="work-item"><div class="work-item-inner"><img src="images1/WhatsApp Image 2026-09-17 at 11.21.21 AM (6).jpeg" alt="Bridal red light portrait" loading="lazy" /></div><div class="work-overlay"><span class="work-overlay-text">Wedding · 2024</span></div></div>
+      <div class="work-item"><div class="work-item-inner"><img src="images1/WhatsApp Image 2026-09-17 at 11.21.21 AM (3).jpeg" alt="Bride in silk saree" loading="lazy" /></div><div class="work-overlay"><span class="work-overlay-text">Portrait · 2024</span></div></div>
+      <div class="work-item"><div class="work-item-inner"><img src="images1/WhatsApp Image 2026-09-17 at 11.21.20 AM (2).jpeg" alt="Wedding ring exchange" loading="lazy" /></div><div class="work-overlay"><span class="work-overlay-text">Pre-Wedding · 2024</span></div></div>
+      <div class="work-item"><div class="work-item-inner"><img src="images1/WhatsApp Image 2026-09-17 at 11.21.21 AM.jpeg" alt="Haldi ceremony" loading="lazy" /></div><div class="work-overlay"><span class="work-overlay-text">Haldi · 2024</span></div></div>
+      <div class="work-item"><div class="work-item-inner"><img src="images1/WhatsApp Image 2026-09-17 at 11.21.21 AM (4).jpeg" alt="Bridal with floral arch" loading="lazy" /></div><div class="work-overlay"><span class="work-overlay-text">Event · 2024</span></div></div>
+      <div class="work-item"><div class="work-item-inner"><img src="images1/WhatsApp Image 2026-09-17 at 11.21.21 AM (2).jpeg" alt="Bride side profile with marigold" loading="lazy" /></div><div class="work-overlay"><span class="work-overlay-text">Bridal · 2024</span></div></div>
+      <div class="work-item"><div class="work-item-inner"><img src="images1/WhatsApp Image 2026-09-17 at 11.21.21 AM (1).jpeg" alt="Mehndi hands portrait" loading="lazy" /></div><div class="work-overlay"><span class="work-overlay-text">Mehndi · 2024</span></div></div>
+      <div class="work-item"><div class="work-item-inner"><img src="images1/WhatsApp Image 2026-09-17 at 11.21.21 AM (5).jpeg" alt="Bride with light rays" loading="lazy" /></div><div class="work-overlay"><span class="work-overlay-text">Portrait · 2024</span></div></div>
+      <div class="work-item"><div class="work-item-inner"><img src="images2/WhatsApp Image 2026-09-17 at 11.21.21 AM (4).jpeg" alt="Candid bridal moment" loading="lazy" /></div><div class="work-overlay"><span class="work-overlay-text">Candid · 2024</span></div></div>
+      <div class="work-item"><div class="work-item-inner"><img src="images1/WhatsApp Image 2026-09-17 at 11.21.20 AM.jpeg" alt="Behind the scenes shoot" loading="lazy" /></div><div class="work-overlay"><span class="work-overlay-text">Behind the Scenes</span></div></div>
+      <div class="work-item"><div class="work-item-inner"><img src="images2/WhatsApp Image 2026-09-17 at 11.21.21 AM (1).jpeg" alt="Engagement shoot" loading="lazy" /></div><div class="work-overlay"><span class="work-overlay-text">Engagement · 2024</span></div></div>
+    </div>
+    <div class="gallery-cta reveal">
+      <a href="https://www.instagram.com/meghana_digitals" target="_blank" rel="noopener" class="btn-outline">View Full Gallery on Instagram →</a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Client Words</span>
+        <h2 class="section-title">What they say about <em>us.</em></h2>
+      </div>
+    </div>
+    <div class="marquee-wrap">
+      <div class="marquee-track" id="marqueeTrack">
+        <!-- first set -->
+        <div class="t-card"><span class="t-quote">"</span><div class="t-stars">★★★★★</div><p class="t-text">"The photos were absolutely stunning. They captured every emotion of our wedding day — we still cry happy tears looking at them."</p><div class="t-person"><div class="t-avatar">P</div><div><div class="t-name">Priya & Ravi</div><div class="t-role">Wedding Couple</div></div></div></div>
+        <div class="t-card"><span class="t-quote">"</span><div class="t-stars">★★★★★</div><p class="t-text">"Our pre-wedding shoot was magical. The team made us so comfortable, the photos look like a film."</p><div class="t-person"><div class="t-avatar">A</div><div><div class="t-name">Anitha S.</div><div class="t-role">Pre-Wedding Client</div></div></div></div>
+        <div class="t-card"><span class="t-quote">"</span><div class="t-stars">★★★★★</div><p class="t-text">"Best portrait session I have ever had. Natural light, natural poses — no awkwardness at all."</p><div class="t-person"><div class="t-avatar">K</div><div><div class="t-name">Kiran M.</div><div class="t-role">Portrait Client</div></div></div></div>
+        <div class="t-card"><span class="t-quote">"</span><div class="t-stars">★★★★★</div><p class="t-text">"They covered our corporate event perfectly — delivered edited photos within 24 hours. Highly recommended!"</p><div class="t-person"><div class="t-avatar">S</div><div><div class="t-name">Suresh B.</div><div class="t-role">Corporate Event</div></div></div></div>
+        <div class="t-card"><span class="t-quote">"</span><div class="t-stars">★★★★★</div><p class="t-text">"The baby shoot was so beautiful and calm. They were so patient with our newborn. The photos are priceless."</p><div class="t-person"><div class="t-avatar">L</div><div><div class="t-name">Lakshmi V.</div><div class="t-role">Maternity Client</div></div></div></div>
+        <!-- duplicate for seamless loop -->
+        <div class="t-card"><span class="t-quote">"</span><div class="t-stars">★★★★★</div><p class="t-text">"The photos were absolutely stunning. They captured every emotion of our wedding day — we still cry happy tears looking at them."</p><div class="t-person"><div class="t-avatar">P</div><div><div class="t-name">Priya & Ravi</div><div class="t-role">Wedding Couple</div></div></div></div>
+        <div class="t-card"><span class="t-quote">"</span><div class="t-stars">★★★★★</div><p class="t-text">"Our pre-wedding shoot was magical. The team made us so comfortable, the photos look like a film."</p><div class="t-person"><div class="t-avatar">A</div><div><div class="t-name">Anitha S.</div><div class="t-role">Pre-Wedding Client</div></div></div></div>
+        <div class="t-card"><span class="t-quote">"</span><div class="t-stars">★★★★★</div><p class="t-text">"Best portrait session I have ever had. Natural light, natural poses — no awkwardness at all."</p><div class="t-person"><div class="t-avatar">K</div><div><div class="t-name">Kiran M.</div><div class="t-role">Portrait Client</div></div></div></div>
+        <div class="t-card"><span class="t-quote">"</span><div class="t-stars">★★★★★</div><p class="t-text">"They covered our corporate event perfectly — delivered edited photos within 24 hours. Highly recommended!"</p><div class="t-person"><div class="t-avatar">S</div><div><div class="t-name">Suresh B.</div><div class="t-role">Corporate Event</div></div></div></div>
+        <div class="t-card"><span class="t-quote">"</span><div class="t-stars">★★★★★</div><p class="t-text">"The baby shoot was so beautiful and calm. They were so patient with our newborn. The photos are priceless."</p><div class="t-person"><div class="t-avatar">L</div><div><div class="t-name">Lakshmi V.</div><div class="t-role">Maternity Client</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">How It Works</span>
+        <h2 class="section-title">From enquiry to <em>delivered gallery.</em></h2>
+      </div>
+    </div>
+    <div class="process-row reveal"><div class="process-num">01</div><div class="process-title">Get in touch</div><div class="process-desc">Call, WhatsApp or fill the booking form below — we'll confirm your slot within a few hours.</div></div>
+    <div class="process-row reveal"><div class="process-num">02</div><div class="process-title">Discuss & plan</div><div class="process-desc">We discuss your vision, location, style preferences and share a custom quote tailored to your event.</div></div>
+    <div class="process-row reveal"><div class="process-num">03</div><div class="process-title">Shoot day</div><div class="process-desc">Arrive relaxed — our team handles lighting, angles and direction so you can just be yourself.</div></div>
+    <div class="process-row reveal"><div class="process-num">04</div><div class="process-title">Edit & deliver</div><div class="process-desc">Photos are culled, colour-graded and delivered via an online gallery within the agreed timeline.</div></div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="videos">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Latest on YouTube</span>
+        <h2 class="section-title">Watch our <em>films.</em></h2>
+      </div>
+      <p class="section-desc">Subscribe to see every new wedding film & highlight reel.</p>
+    </div>
+    <div class="yt-grid reveal" id="ytGrid">
+      <div class="yt-loading">Loading videos…</div>
+    </div>
+    <div class="yt-footer reveal">
+      <a href="https://www.youtube.com/@meghanadigitals-we1yy" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        Subscribe on YouTube
+      </a>
+    </div>
+  </section>
+
+  <!-- QUOTE CALCULATOR -->
+  <section id="quote">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Instant Estimate</span>
+        <h2 class="section-title">Get a <em>quote.</em></h2>
+      </div>
+      <p class="section-desc">Select your services and see an instant price estimate.</p>
+    </div>
+    <div class="quote-wrap">
+      <div class="quote-form-col reveal">
+        <div>
+          <span class="q-label">Step 1 — What's the occasion?</span>
+          <div class="event-type-grid" id="eventTypeGrid">
+            <button type="button" class="event-type-btn" data-event="birthday"><span class="et-icon">🎂</span>Birthday</button>
+            <button type="button" class="event-type-btn" data-event="wedding"><span class="et-icon">💍</span>Wedding</button>
+            <button type="button" class="event-type-btn" data-event="engagement"><span class="et-icon">💐</span>Engagement</button>
+            <button type="button" class="event-type-btn" data-event="reception"><span class="et-icon">🥂</span>Reception</button>
+            <button type="button" class="event-type-btn" data-event="prewedding"><span class="et-icon">📸</span>Pre-Wedding</button>
+            <button type="button" class="event-type-btn" data-event="barasala"><span class="et-icon">👶</span>Barasala</button>
+            <button type="button" class="event-type-btn" data-event="annaprasana"><span class="et-icon">🍚</span>Annaprasana</button>
+            <button type="button" class="event-type-btn" data-event="halfsaree"><span class="et-icon">👘</span>Half Saree</button>
+            <button type="button" class="event-type-btn" data-event="gruhapravesam"><span class="et-icon">🏠</span>Gruhapravesam</button>
+            <button type="button" class="event-type-btn" data-event="mature"><span class="et-icon">🎊</span>Mature Fn.</button>
+            <button type="button" class="event-type-btn" data-event="vratham"><span class="et-icon">🪔</span>Vratham</button>
+            <button type="button" class="event-type-btn" data-event="odugu"><span class="et-icon">🌸</span>Odugu</button>
+            <button type="button" class="event-type-btn" data-event="special"><span class="et-icon">🎬</span>Special</button>
+          </div>
+          <div class="pkg-panel" id="pkgPanel" style="display:none;">
+            <div class="pkg-panel-title" id="pkgPanelTitle">Step 2 — Choose your package</div>
+            <div class="pkg-list" id="pkgList"></div>
+          </div>
+          <span id="serviceHint" class="select-hint" style="margin-top:0.6rem;">Pick an occasion above, then choose your package.</span>
+        </div>
+        <div>
+          <span class="q-label">Duration</span>
+          <select class="q-select" id="qDuration" onchange="calcQuote()" required>
+            <option value="0.5">Half Day (up to 4 hrs)</option>
+            <option value="1" selected>Full Day (up to 8 hrs)</option>
+            <option value="1.5">Extended (8–12 hrs) +50%</option>
+            <option value="2">Two Days ×2</option>
+          </select>
+        </div>
+        <div>
+          <span class="q-label">Add-Ons</span>
+          <div class="addons-grid">
+            <div class="addon-item"><input type="checkbox" id="adExtra" onchange="calcQuote()" /><label for="adExtra">Extra Photographer</label></div>
+            <div class="addon-item"><input type="checkbox" id="adAlbum" onchange="calcQuote()" /><label for="adAlbum">Premium Photo Album</label></div>
+            <div class="addon-item"><input type="checkbox" id="adDrone" onchange="calcQuote()" /><label for="adDrone">Drone Aerial Shots</label></div>
+            <div class="addon-item"><input type="checkbox" id="adExpress" onchange="calcQuote()" /><label for="adExpress">Express Delivery (48h)</label></div>
+            <div class="addon-item"><input type="checkbox" id="adHighlight" onchange="calcQuote()" /><label for="adHighlight">Highlight Reel Video</label></div>
+            <div class="addon-item"><input type="checkbox" id="adReels" onchange="calcQuote()" /><label for="adReels">Instagram Reels Edit</label></div>
+          </div>
+        </div>
+        <div><label class="q-label" for="qName">Your Name</label><input class="q-input" type="text" id="qName" placeholder="Enter your name" autocomplete="name" required /></div>
+        <div><label class="q-label" for="qContact">Phone / Email</label><input class="q-input" type="text" id="qContact" placeholder="Phone number or email" autocomplete="email" required /></div>
+      </div>
+      <div class="quote-result reveal">
+        <h3>📋 Your Selection</h3>
+        <div id="quoteLines"><div class="quote-line empty"><span>Select a service to see your selection</span></div></div>
+        <div class="quote-total"><span>Total</span><span id="quoteTotal" style="font-size:1rem;letter-spacing:0.04em;">—</span></div>
+        <p class="quote-note">* Final pricing will be shared after we review your requirements.</p>
+        <div class="quote-actions">
+          <button type="button" class="q-btn q-btn-primary" onclick="sendQuote()">Email Me This Quote</button>
+          <button type="button" class="q-btn q-btn-outline" onclick="whatsappQuote()">WhatsApp This Quote</button>
+          <p id="quoteSentMsg"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">FAQ</span>
+        <h2 class="section-title">Common <em>questions.</em></h2>
+      </div>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">How far in advance should I book?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a">We recommend booking at least 2–3 months in advance for weddings, and 2–4 weeks for portraits and events. Popular dates fill up fast, especially in wedding season.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Do you travel outside Narasaropet?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a">Yes! We cover shoots across Andhra Pradesh and beyond. Travel charges apply for locations outside Narasaropet — we'll include them transparently in your quote.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">How long does photo delivery take?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a">Portraits: 3–5 working days. Events: 5–7 days. Weddings: 2–3 weeks. Express 48-hour delivery is available as an add-on for an additional charge.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">What is your cancellation policy?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a">Advance bookings require a 25% deposit to hold your date. The deposit is strictly non-refundable for all cancellations, regardless of notice period.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Can I see more of your work before booking?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a">Absolutely — follow us on Instagram @meghana_digitals for our latest work, or visit our YouTube channel for wedding films and highlight reels.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK / CONTACT -->
+  <section id="book">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Book Now</span>
+        <h2 class="section-title">Let's create something <em>beautiful.</em></h2>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-map-col reveal">
+        <h3>📍 Narasaropet, Andhra Pradesh</h3>
+        <p>We are based in Narasaropet. Walk in or reach out to schedule your session.</p>
+        <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d500!2d80.051250!3d16.236583!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTbCsDE0JzExLjciTiA4MMKwMDMnMDQuNSJF!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Meghana Digitals — Narasaropet">
+          </iframe>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps?q=16.236583,80.051250" target="_blank" rel="noopener">Open location in Google Maps →</a>
+        <div class="contact-detail"><span class="icon">📸</span><a href="https://www.instagram.com/meghana_digitals" target="_blank" rel="noopener">@meghana_digitals</a></div>
+        <div class="contact-detail"><span class="icon">▶️</span><a href="https://www.youtube.com/@meghanadigitals-we1yy" target="_blank" rel="noopener">YouTube Channel</a></div>
+        <div class="contact-detail"><span class="icon">📱</span><a href="tel:+918332839343">+91 83328 39343</a></div>
+      </div>
+      <form class="contact-form reveal" id="contactForm">
+        <input type="hidden" name="access_key" value="cb3a8ac6-356d-40ea-a9cb-10799f9483af" />
+        <input type="hidden" name="subject" value="New Booking Enquiry – Meghana Digitals" />
+        <input type="hidden" name="from_name" value="Meghana Digitals Website" />
+        <input type="checkbox" name="botcheck" style="display:none;" />
+        <div class="form-row">
+          <div class="form-group"><label for="contactName">Your Name</label><input id="contactName" type="text" name="name" placeholder="Full name" autocomplete="name" required /></div>
+          <div class="form-group"><label for="contactPhone">Phone Number</label><input id="contactPhone" type="tel" name="phone" placeholder="+91 00000 00000" autocomplete="tel" inputmode="tel" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="contactEmail">Email Address</label><input id="contactEmail" type="email" name="email" placeholder="you@email.com" autocomplete="email" required /></div>
+          <div class="form-group"><label for="contactService">Service Required</label>
+            <select id="contactService" name="service" required>
+              <option value="">Select service</option>
+              <option>Barasala — Traditional Video + 20-sheet Album — ₹25,000</option>
+              <option>Annaprasana — Traditional Video + 20-sheet Album — ₹20,000</option>
+              <option>Gruhapravesam — Traditional Video + 20-sheet Album — ₹30,000</option>
+              <option>Birthday — Traditional Video + 20-sheet Album — ₹20,000</option>
+              <option>Half Saree — Traditional Video + 20-sheet Album — ₹20,000</option>
+              <option>Mature Function — Traditional Video + 50-sheet Album — ₹50,000 / 4 days</option>
+              <option>Wedding Engagement — Traditional Video + 25-sheet Album — ₹25,000</option>
+              <option>Wedding Groom — Traditional Video + 10-sheet Album — ₹15,000</option>
+              <option>Bride &amp; Groom — Traditional Video + 10-sheet Album — ₹15,000</option>
+              <option>Wedding — Traditional Video + 40-sheet Album — ₹40,000</option>
+              <option>Vratham — Traditional Video + 5-sheet Album — ₹11,000</option>
+              <option>Odugu — Traditional Video + 15-sheet Album — ₹20,000</option>
+              <option>Barasala — Candid Video + Photography — ₹30,000</option>
+              <option>Annaprasana — Candid Video + Photography — ₹30,000</option>
+              <option>Gruhapravesam — Candid Video — ₹40,000</option>
+              <option>Birthday — Candid Video + Photography — ₹30,000</option>
+              <option>Half Saree — Candid Video + Photography — ₹30,000</option>
+              <option>Mature Function — Candid Video + Photography — ₹30,000 / day</option>
+              <option>Wedding Engagement — Candid Video + Photography — ₹28,000</option>
+              <option>Wedding Groom — Candid Video + Photography — ₹23,000</option>
+              <option>Bride &amp; Groom — Candid Video + Photography — ₹23,000</option>
+              <option>Wedding — Candid Video + Photography — ₹30,000</option>
+              <option>Pre-Wedding Shoot — without expenses — ₹50,000</option>
+              <option>Pre-Wedding Shoot — one day with still photography</option>
+              <option>LED wall — ₹17,000 / event</option>
+              <option>Net Live / YouTube — ₹8,000 / event</option>
+              <option>Drone — ₹9,000 / event</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="eventDate">Event Date</label><input id="eventDate" type="date" name="date" required /></div>
+          <div class="form-group"><label for="contactPeople">Number of People</label>
+            <select id="contactPeople" name="people" required>
+              <option value="">Select</option>
+              <option>1–2 People</option>
+              <option>3–5 People</option>
+              <option>6–10 People</option>
+              <option>10+ People</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full"><label for="contactMessage">Message</label><textarea id="contactMessage" name="message" placeholder="Tell us about your event or shoot…" required></textarea></div>
+        </div>
+        <button type="submit" class="form-submit" id="submitBtn">Send Enquiry</button>
+        <p id="formMsg"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- SOCIAL BAR -->
+  <div class="social-bar">
+    <h2>Follow Our Journey</h2>
+    <p>Every portrait, wedding & event we shoot lands on our social pages.</p>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/meghana_digitals" target="_blank" rel="noopener" class="social-btn insta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        @meghana_digitals
+      </a>
+      <a href="https://www.youtube.com/@meghanadigitals-we1yy" target="_blank" rel="noopener" class="social-btn yt">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        YouTube Channel
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>Meghana Digitals</strong> · Narasaropet, Andhra Pradesh</p>
+    <p style="margin-top:4px;">Photography & Videography Studio</p>
+    <div class="footer-links">
+      <a href="#about">Studio</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#videos">Videos</a>
+      <a href="#quote">Quote</a>
+      <a href="#faq">FAQ</a>
+      <a href="#book">Book</a>
+      <a href="https://www.instagram.com/meghana_digitals" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@meghanadigitals-we1yy" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <p style="margin-top:1.2rem;font-size:0.68rem;">© 2025 Meghana Digitals. All rights reserved.</p>
+  </footer>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" role="status" aria-live="polite"></div>
+
+  <!-- WHATSAPP FLOAT -->
+  <div class="wa-float" id="waFloat" onclick="toggleWaToast()">
+    <div class="wa-bubble">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span class="wa-bubble-label">Chat with us</span>
+    </div>
+  </div>
+
+  <!-- WHATSAPP TOAST -->
+  <div class="wa-toast" id="waToast">
+    <button class="wa-toast-close" onclick="closeWaToast()">✕</button>
+    <div class="wa-toast-head">
+      <div class="wa-toast-avatar">📸</div>
+      <div class="wa-toast-info">
+        <div class="wa-toast-name">Meghana Digitals</div>
+        <div class="wa-toast-status">● Online now</div>
+      </div>
+    </div>
+    <p>Hi! 👋 How can we help you today? Send us a message — we reply fast!</p>
+    <a href="https://wa.me/918332839343?text=Hi%20Meghana%20Digitals!%20I%20would%20like%20to%20enquire%20about%20your%20photography%20services." target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Start Chat on WhatsApp
+    </a>
+  </div>
+
+  <script>
+    // ── OFFER BANNER ──
+    (function() {
+      if (!sessionStorage.getItem('offerDismissed')) {
+        document.body.classList.add('banner-visible');
+      } else {
+        document.getElementById('offerBanner').classList.add('hidden');
+      }
+    })();
+    function closeBanner() {
+      document.getElementById('offerBanner').classList.add('hidden');
+      document.body.classList.remove('banner-visible');
+      sessionStorage.setItem('offerDismissed', '1');
+    }
+
+    // ── DARK / LIGHT THEME ──
+    (function() {
+      if (localStorage.getItem('theme') === 'light') {
+        document.body.classList.add('light');
+        document.getElementById('themeToggle').textContent = '🌙';
+        document.getElementById('themeToggle').setAttribute('aria-label', 'Switch to dark mode');
+      }
+    })();
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('light');
+      document.getElementById('themeToggle').textContent = isLight ? '🌙' : '☀️';
+      document.getElementById('themeToggle').setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    }
+
+    // ── FAST PAGE SCROLL CONTROLS ──
+    function scrollPageTop() { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }); }
+    function scrollPageDown() { window.scrollBy({ top: Math.max(320, Math.floor(window.innerHeight * 0.82)), left: 0, behavior: 'auto' }); }
+    window.addEventListener('scroll', function() {
+      const nearBottom = (window.scrollY + window.innerHeight) >= (document.body.scrollHeight - 80);
+      document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+      document.getElementById('scrollBottom').classList.toggle('visible', !nearBottom);
+    }, { passive: true });
+    // Show scroll-down button initially if page is taller than one screen
+    if (document.body.scrollHeight > window.innerHeight + 80) {
+      document.getElementById('scrollBottom').classList.add('visible');
+    }
+
+    // ── LOADER ──
+    var _animationsInited = false;
+    function safeInitAnimations() { if (!_animationsInited) { _animationsInited = true; initAnimations(); } }
+
+    window.addEventListener('load', function() {
+      const fill = document.getElementById('loadBarFill');
+      const pct  = document.getElementById('loadPct');
+      const loader = document.getElementById('loader');
+      let p = 0;
+      const t = setInterval(function() {
+        p += Math.random() * 18;
+        if (p >= 100) { p = 100; clearInterval(t); }
+        fill.style.width = p + '%';
+        pct.textContent = Math.round(p) + '%';
+        if (p === 100) {
+          setTimeout(function() {
+            loader.style.transition = 'opacity 0.6s ease';
+            loader.style.opacity = '0';
+            setTimeout(function() {
+              loader.style.display = 'none';
+              safeInitAnimations();
+              setTimeout(function() {
+                showToast('success', 'Welcome!', 'Book a session or get an instant quote below.');
+              }, 800);
+            }, 600);
+          }, 200);
+        }
+      }, 80);
+    });
+
+    setTimeout(function() {
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        if (getComputedStyle(el).opacity === '0') { el.style.opacity = '1'; el.style.transform = 'none'; }
+      });
+    }, 2500);
+
+    // Never leave the page behind the loader if a font, map, or CDN asset is slow.
+    setTimeout(function() {
+      const loader = document.getElementById('loader');
+      if (loader && loader.style.display !== 'none') {
+        loader.style.transition = 'opacity 0.35s ease';
+        loader.style.opacity = '0';
+        setTimeout(function() { loader.style.display = 'none'; safeInitAnimations(); }, 350);
+      }
+    }, 3000);
+
+    // ── CURSOR ──
+    const cursor = document.getElementById('cursor');
+    const cursorDot = document.getElementById('cursorDot');
+    document.addEventListener('mousemove', function(e) {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+      cursorDot.style.left = e.clientX + 'px';
+      cursorDot.style.top  = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .service-card, .work-item, .addon-item').forEach(function(el) {
+      el.addEventListener('mouseenter', function() { cursor.classList.add('hover'); });
+      el.addEventListener('mouseleave', function() { cursor.classList.remove('hover'); });
+    });
+
+    // ── SCROLL PROGRESS ──
+    window.addEventListener('scroll', function() {
+      const maxScroll = document.body.scrollHeight - window.innerHeight;
+      const scrolled = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = scrolled + '%';
+      // header scroll state
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ── GSAP ANIMATIONS ──
+    function initAnimations() {
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+        document.querySelectorAll('.reveal').forEach(function(el) { el.style.opacity = '1'; el.style.transform = 'none'; });
+        return;
+      }
+      gsap.registerPlugin(ScrollTrigger);
+      // hero title lines
+      gsap.from('.hero-title .line span', {
+        y: 80, opacity: 0, duration: 1.2, stagger: 0.15, ease: 'power3.out', delay: 0.2
+      });
+      gsap.from('.hero-eyebrow, .hero-sub, .hero-actions, .hero-stats', {
+        y: 30, opacity: 0, duration: 1, stagger: 0.12, ease: 'power2.out', delay: 0.4
+      });
+      // reveal on scroll
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        gsap.to(el, {
+          scrollTrigger: { trigger: el, start: 'top 88%' },
+          y: 0, opacity: 1, duration: 0.9, ease: 'power2.out'
+        });
+      });
+    }
+
+    // ── NAV ──
+    function closeNav() {
+      document.getElementById('mobNav').classList.remove('open');
+      document.getElementById('burger').classList.remove('open');
+      document.getElementById('navOverlay').classList.remove('open');
+      document.body.classList.remove('nav-open');
+    }
+    function toggleNav() {
+      const isOpen = document.getElementById('mobNav').classList.toggle('open');
+      document.getElementById('burger').classList.toggle('open', isOpen);
+      document.getElementById('navOverlay').classList.toggle('open', isOpen);
+      document.body.classList.toggle('nav-open', isOpen);
+    }
+    document.getElementById('mobNav').addEventListener('click', function(e) {
+      if (e.target.tagName === 'A') closeNav();
+    });
+
+    // ── HORIZONTAL SCROLL DRAG ──
+    const track = document.getElementById('servicesTrack');
+    let isDragging = false, startX, scrollLeft;
+    track.addEventListener('mousedown', function(e) { isDragging = true; startX = e.pageX - track.offsetLeft; scrollLeft = track.scrollLeft; });
+    track.addEventListener('mousemove', function(e) { if (!isDragging) return; e.preventDefault(); track.scrollLeft = scrollLeft - (e.pageX - track.offsetLeft - startX); });
+    ['mouseup','mouseleave','touchend','touchcancel'].forEach(function(ev) { track.addEventListener(ev, function() { isDragging = false; }); });
+    track.addEventListener('touchstart', function(e) { isDragging = true; startX = e.touches[0].pageX - track.offsetLeft; scrollLeft = track.scrollLeft; }, { passive: true });
+    track.addEventListener('touchmove', function(e) { if (!isDragging) return; track.scrollLeft = scrollLeft - (e.touches[0].pageX - track.offsetLeft - startX); }, { passive: true });
+
+    // ── FAQ ──
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      document.querySelectorAll('.faq-item.open').forEach(function(i) {
+        if (i !== item) { i.classList.remove('open'); const q = i.querySelector('.faq-q'); if (q) q.setAttribute('aria-expanded', 'false'); }
+      });
+      const isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    // ── QUOTE CALCULATOR ──
+    const PRICES = {
+      barasala_traditional: { label: 'Barasala — Traditional Video + 20-sheet Album', base: 25000 },
+      annaprasana_traditional: { label: 'Annaprasana — Traditional Video + 20-sheet Album', base: 20000 },
+      gruhapravesam_traditional: { label: 'Gruhapravesam — Traditional Video + 20-sheet Album', base: 30000 },
+      birthday_traditional: { label: 'Birthday — Traditional Video + 20-sheet Album', base: 20000 },
+      halfsaree_traditional: { label: 'Half Saree — Traditional Video + 20-sheet Album', base: 20000 },
+      mature_traditional: { label: 'Mature Function — Traditional Video + 50-sheet Album (4 days)', base: 50000 },
+      engagement_traditional: { label: 'Engagement — Traditional Video + 25-sheet Album', base: 25000 },
+      groom_traditional: { label: 'Groom — Traditional Video + 10-sheet Album', base: 15000 },
+      bridegroom_traditional: { label: 'Bride & Groom — Traditional Video + 10-sheet Album', base: 15000 },
+      wedding_traditional: { label: 'Wedding — Traditional Video + 40-sheet Album', base: 40000 },
+      vratham_traditional: { label: 'Vratham — Traditional Video + 5-sheet Album', base: 11000 },
+      odugu_traditional: { label: 'Odugu — Traditional Video + 15-sheet Album', base: 20000 },
+      reception_traditional: { label: 'Wedding Reception — Traditional Video + 25-sheet Album', base: 30000 },
+      barasala_candid: { label: 'Barasala — Candid Video + Photography', base: 30000 },
+      annaprasana_candid: { label: 'Annaprasana — Candid Video + Photography', base: 30000 },
+      gruhapravesam_candid: { label: 'Gruhapravesam — Candid Video', base: 40000 },
+      birthday_candid: { label: 'Birthday — Candid Video + Photography', base: 30000 },
+      halfsaree_candid: { label: 'Half Saree — Candid Video + Photography', base: 30000 },
+      mature_candid: { label: 'Mature Function — Candid Video + Photography (per day)', base: 30000 },
+      engagement_candid: { label: 'Engagement — Candid Video + Photography', base: 28000 },
+      groom_candid: { label: 'Groom — Candid Video + Photography', base: 23000 },
+      bridegroom_candid: { label: 'Bride & Groom — Candid Video + Photography', base: 23000 },
+      wedding_candid: { label: 'Wedding — Candid Video + Photography', base: 30000 },
+      reception_candid: { label: 'Wedding Reception — Candid Video + Photography', base: 30000 },
+      prewedding: { label: 'Pre-Wedding Shoot — Without Expenses', base: 50000 },
+      prewedding_still: { label: 'Pre-Wedding Shoot — One Day with Still Photography', base: 0 },
+      ledwall: { label: 'LED Wall (6×8=2 or 12×8=1) — Per Event', base: 17000 },
+      netlive: { label: 'Net Live / YouTube — 30 Days', base: 8000 },
+      drone: { label: 'Drone — Per Event', base: 9000 },
+    };
+    const ADDONS = [
+      { id: 'adExtra',     label: 'Extra Photographer',      price: 5000 },
+      { id: 'adAlbum',     label: 'Premium Photo Album',     price: 4000 },
+      { id: 'adDrone',     label: 'Drone Aerial Shots',      price: 6000 },
+      { id: 'adExpress',   label: 'Express Delivery (48h)',  price: 2500 },
+      { id: 'adHighlight', label: 'Highlight Reel Video',    price: 8000 },
+      { id: 'adReels',     label: 'Instagram Reels Edit',    price: 1500 },
+    ];
+    function fmt(n) { return '₹' + n.toLocaleString('en-IN'); }
+
+    // ── SINGLE-SELECT EVENTS (radio-like) ──
+    const SINGLE_SELECT_EVENTS = ['prewedding'];
+
+    // ── EVENT → PACKAGES MAP ──
+    const EVENT_PACKAGES = {
+      birthday:      ['birthday_traditional', 'birthday_candid'],
+      wedding:       ['wedding_traditional', 'wedding_candid', 'groom_traditional', 'groom_candid', 'bridegroom_traditional', 'bridegroom_candid'],
+      engagement:    ['engagement_traditional', 'engagement_candid'],
+      reception:     ['reception_traditional', 'reception_candid'],
+      prewedding:    ['prewedding', 'prewedding_still'],
+      barasala:      ['barasala_traditional', 'barasala_candid'],
+      annaprasana:   ['annaprasana_traditional', 'annaprasana_candid'],
+      halfsaree:     ['halfsaree_traditional', 'halfsaree_candid'],
+      gruhapravesam: ['gruhapravesam_traditional', 'gruhapravesam_candid'],
+      mature:        ['mature_traditional', 'mature_candid'],
+      vratham:       ['vratham_traditional'],
+      odugu:         ['odugu_traditional'],
+      special:       ['ledwall', 'netlive', 'drone'],
+    };
+    const EVENT_LABELS = {
+      birthday:'Birthday', wedding:'Wedding', engagement:'Engagement',
+      reception:'Wedding Reception', prewedding:'Pre-Wedding Shoot',
+      barasala:'Barasala', annaprasana:'Annaprasana',
+      halfsaree:'Half Saree', gruhapravesam:'Gruhapravesam', mature:'Mature Function',
+      vratham:'Vratham', odugu:'Odugu', special:'Special / Add-ons',
+    };
+
+    var _selectedPkgKeys = {};
+
+    function buildEventPicker() {
+      document.querySelectorAll('.event-type-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.event-type-btn').forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          renderPackages(btn.dataset.event);
+        });
+      });
+    }
+    buildEventPicker();
+
+    function renderPackages(eventKey) {
+      const panel = document.getElementById('pkgPanel');
+      const list  = document.getElementById('pkgList');
+      const title = document.getElementById('pkgPanelTitle');
+      const keys  = EVENT_PACKAGES[eventKey] || [];
+      title.textContent = 'Step 2 — Choose your ' + EVENT_LABELS[eventKey] + ' package';
+      list.innerHTML = '';
+      if (!keys.length) {
+        list.innerHTML = '<div class="pkg-empty">No packages available.</div>';
+      } else {
+        keys.forEach(function(key) {
+          const p = PRICES[key];
+          const card = document.createElement('label');
+          card.className = 'pkg-card' + (_selectedPkgKeys[key] ? ' selected' : '');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.value = key;
+          cb.checked = !!_selectedPkgKeys[key];
+          cb.addEventListener('change', function() {
+            _selectedPkgKeys[key] = cb.checked;
+            card.classList.toggle('selected', cb.checked);
+            // For single-select event types, deselect all other packages in this group
+            if (cb.checked && SINGLE_SELECT_EVENTS.indexOf(eventKey) !== -1) {
+              keys.forEach(function(otherKey) {
+                if (otherKey !== key && _selectedPkgKeys[otherKey]) {
+                  _selectedPkgKeys[otherKey] = false;
+                  // Also update the sibling card's checkbox and style
+                  var sibCard = list.querySelector('input[value="' + otherKey + '"]');
+                  if (sibCard) { sibCard.checked = false; sibCard.closest('.pkg-card').classList.remove('selected'); }
+                }
+              });
+            }
+            calcQuote();
+          });
+          const body = document.createElement('div'); body.className = 'pkg-card-body';
+          const name = document.createElement('div'); name.className = 'pkg-card-name';
+          // Friendly name: strip the event prefix for cleaner display
+          name.textContent = p.label.replace(/^[^—–]+[—–]\s*/, '').replace(/^(Traditional|Candid)\s*/i, function(m){ return m; });
+          const desc = document.createElement('div'); desc.className = 'pkg-card-desc';
+          desc.textContent = p.label.includes('Traditional') ? 'Album + Traditional Video' :
+                             p.label.includes('Candid')      ? 'Candid Video + Photography' :
+                             p.label.includes('LED')         ? 'LED Wall rental per event' :
+                             p.label.includes('Net Live')    ? 'YouTube live stream (30 days)' :
+                             p.label.includes('Drone')       ? 'Aerial drone footage' :
+                             p.label.includes('Pre-Wedding') ? 'Story-driven couples shoot' : '';
+          body.appendChild(name); body.appendChild(desc);
+          card.appendChild(cb); card.appendChild(body);
+          list.appendChild(card);
+        });
+      }
+      panel.style.display = 'block';
+      document.getElementById('serviceHint').style.display = 'none';
+    }
+
+    function selectedServiceKeys() {
+      return Object.keys(_selectedPkgKeys).filter(function(k) { return _selectedPkgKeys[k]; });
+    }
+    function calcQuote() {
+      const keys = selectedServiceKeys();
+      const dur = parseFloat(document.getElementById('qDuration').value) || 1;
+      const linesEl = document.getElementById('quoteLines');
+      const totalEl = document.getElementById('quoteTotal');
+      if (!keys.length) { linesEl.innerHTML = '<div class="quote-line empty"><span>Select one or more services to see your estimate</span></div>'; totalEl.textContent = '—'; return; }
+      let total = 0, html = '';
+      const durLabel = dur === 0.5 ? ' (Half Day)' : dur === 1 ? '' : dur === 1.5 ? ' (Extended)' : ' (×2 Days)';
+      keys.forEach(function(key) {
+        const base = Math.round(PRICES[key].base * dur);
+        total += base;
+        const priceLabel = PRICES[key].base ? fmt(base) : 'TBD';
+        html += `<div class="quote-line"><span>${PRICES[key].label}${durLabel}</span><span>${priceLabel}</span></div>`;
+      });
+      ADDONS.forEach(function(a) { if (document.getElementById(a.id).checked) { total += a.price; html += `<div class="quote-line"><span>${a.label}</span><span>${fmt(a.price)}</span></div>`; } });
+      linesEl.innerHTML = html;
+      totalEl.textContent = total > 0 ? fmt(total) : 'Confirmed after discussion';
+    }
+    function buildQuoteSummary() {
+      const keys = selectedServiceKeys();
+      if (!keys.length) return null;
+      const dur  = parseFloat(document.getElementById('qDuration').value) || 1;
+      const name = document.getElementById('qName').value.trim() || 'Customer';
+      let total = 0, lines = 'Services:\n';
+      keys.forEach(function(key) {
+        const base = Math.round(PRICES[key].base * dur);
+        total += base;
+        lines += `- ${PRICES[key].label} — ${PRICES[key].base ? fmt(base) : 'Price to be confirmed'}\n`;
+      });
+      ADDONS.forEach(function(a) { if (document.getElementById(a.id).checked) { total += a.price; lines += `Add-on: ${a.label} — ${fmt(a.price)}\n`; } });
+      lines += `\nTotal Estimate: ${fmt(total)}`;
+      return { name, lines, total };
+    }
+    async function sendQuote() {
+      const contact = document.getElementById('qContact').value.trim();
+      const sentMsg = document.getElementById('quoteSentMsg');
+      const quoteFields = [document.getElementById('qDuration'), document.getElementById('qName'), document.getElementById('qContact')];
+      if (!selectedServiceKeys().length || quoteFields.some(function(field) { return !field.value.trim(); })) {
+        sentMsg.style.display='block'; sentMsg.style.color='var(--gold)'; sentMsg.textContent='⚠️ Please complete all quotation fields.';
+        const firstEmpty = quoteFields.find(function(field) { return !field.value.trim(); }) || document.querySelector('#serviceChecklist input[type="checkbox"]');
+        if (firstEmpty) firstEmpty.focus();
+        return;
+      }
+      const q = buildQuoteSummary();
+      const accessKey = document.querySelector('#contactForm input[name="access_key"]').value;
+      if (!accessKey) { sentMsg.style.display='block'; sentMsg.style.color='var(--gold)'; sentMsg.textContent='⚠️ Set up Web3Forms access key first.'; return; }
+      const fd = new FormData();
+      fd.append('access_key', accessKey);
+      fd.append('subject', `Quote Request from ${q.name} – Meghana Digitals`);
+      fd.append('from_name', 'Meghana Digitals Quote Tool');
+      fd.append('name', q.name); fd.append('contact', contact || 'Not provided'); fd.append('message', q.lines);
+      if (contact.includes('@')) fd.append('email', contact);
+      sentMsg.style.display='block'; sentMsg.style.color='var(--muted)'; sentMsg.textContent='Sending…';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method:'POST', body: fd });
+        const data = await res.json();
+        if (data.success) {
+          sentMsg.style.display='none';
+          showToast('success', 'Quote Sent!', 'We will confirm your estimate shortly.');
+        } else {
+          sentMsg.style.display='none';
+          showToast('error', 'Send Failed', 'Please try the booking form below.');
+        }
+      } catch {
+        sentMsg.style.display='none';
+        showToast('error', 'Network Error', 'Please check your connection and try again.');
+      }
+    }
+    function whatsappQuote() {
+      const sentMsg = document.getElementById('quoteSentMsg');
+      const quoteFields = [document.getElementById('qDuration'), document.getElementById('qName'), document.getElementById('qContact')];
+      const firstEmpty = quoteFields.find(function(field) { return !field.value.trim(); }) || (!selectedServiceKeys().length ? document.querySelector('#serviceChecklist input[type="checkbox"]') : null);
+      if (firstEmpty) {
+        showToast('info', 'Fill in your details', 'Please complete all quote fields before sending.');
+        firstEmpty.focus();
+        return;
+      }
+      const q = buildQuoteSummary();
+      showToast('success', 'Opening WhatsApp', 'Your quote is ready — continuing to WhatsApp…');
+      const text = encodeURIComponent(`Hi Meghana Digitals! I'd like a quote:\n\n${q.lines}\n\nName: ${document.getElementById('qName').value || '—'}\nContact: ${document.getElementById('qContact').value || '—'}`);
+      const url = `https://wa.me/918332839343?text=${text}`;
+      const popup = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!popup) window.location.href = url;
+    }
+
+    // ── CONTACT FORM ──
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const msg = document.getElementById('formMsg');
+      const key = this.access_key.value;
+      if (!key) { msg.style.display='block'; msg.style.color='var(--gold)'; msg.textContent='⚠️ Set up Web3Forms access key first (see instructions above).'; return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method:'POST', body: new FormData(this) });
+        const data = await res.json();
+        msg.style.display = 'none';
+        if (data.success) {
+          showToast('success', 'Enquiry Sent!', 'Thank you! We will contact you shortly.');
+          this.reset();
+        } else {
+          showToast('error', 'Send Failed', 'Something went wrong. Please try again.');
+        }
+      } catch {
+        msg.style.display = 'none';
+        showToast('error', 'Network Error', 'Please check your connection and try again.');
+      }
+      btn.disabled = false; btn.textContent = 'Send Enquiry';
+    });
+
+    // ── TOAST SYSTEM ──
+    function showToast(type, title, msg, duration) {
+      var container = document.getElementById('toastContainer');
+      var icons = { success: '✅', error: '❌', info: 'ℹ️' };
+      var el = document.createElement('div');
+      el.className = 'toast toast-' + type;
+      el.innerHTML =
+        '<span class="toast-icon">' + (icons[type] || 'ℹ️') + '</span>' +
+        '<div class="toast-body">' +
+          '<div class="toast-title">' + title + '</div>' +
+          (msg ? '<div class="toast-msg">' + msg + '</div>' : '') +
+        '</div>' +
+        '<button class="toast-close" onclick="this.closest(\'.toast\').remove()" aria-label="Dismiss">✕</button>';
+      container.appendChild(el);
+      requestAnimationFrame(function() { requestAnimationFrame(function() { el.classList.add('show'); }); });
+      var timeout = duration !== undefined ? duration : (type === 'error' ? 6000 : 4500);
+      if (timeout > 0) {
+        setTimeout(function() {
+          el.classList.remove('show');
+          setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 400);
+        }, timeout);
+      }
+    }
+
+    // ── LIVE BOOKING ACTIVITY TOASTS ──
+    (function() {
+      var FIRST = [
+        'Ravi','Suresh','Kiran','Venkat','Arun','Sai Teja','Pavan','Manoj','Rajesh','Naveen',
+        'Srikanth','Prasad','Vijay','Lokesh','Bharath','Santosh','Harish','Deepak','Rakesh','Charan',
+        'Priya','Swathi','Anitha','Deepika','Mounika','Sravani','Lalitha','Himabindu','Naga Lakshmi',
+        'Divya','Kavya','Manasa','Sirisha','Padmaja','Bhavana','Sunitha','Madhavi','Ramya','Aruna',
+        'Pavithra','Soujanya','Tejaswi','Keerthi','Nandini','Yamini','Akhila','Spandana','Revathi',
+      ];
+      var LAST = [
+        'Reddy','Rao','Sharma','Kumar','Naidu','Varma','Babu','Prasad','Chowdary','Goud',
+        'Murthy','Raju','Nair','Pillai','Verma','Patil','Singh','Yadav','Patel','Devi',
+      ];
+      var COUPLE_SECOND = [
+        'Swathi','Lakshmi','Priya','Divya','Mounika','Sravani','Anitha','Kavya','Manasa','Sirisha',
+        'Ravi','Suresh','Kiran','Prasad','Arun','Manoj','Naveen','Vijay','Harish','Charan',
+      ];
+      var SERVICES = [
+        'Wedding Photography','Wedding Photography','Wedding Photography',
+        'Pre-Wedding Shoot','Pre-Wedding Shoot',
+        'Portrait Session','Portrait Session',
+        'Engagement Shoot','Engagement Shoot',
+        'Baby & Maternity Shoot','Maternity Shoot',
+        'Events Coverage','Videography & Films',
+        'Half Saree Function','Barasala Coverage',
+        'Annaprasana Shoot','Gruhapravesam Coverage',
+        'Corporate Event','Candid Photography',
+      ];
+      var CITIES = [
+        'Guntur','Vijayawada','Hyderabad','Ongole','Kurnool','Narasaropet','Nellore','Tenali',
+        'Bapatla','Chirala','Machilipatnam','Ponnur','Repalle','Sattenapalli','Miryalaguda',
+        'Amaravati','Mangalagiri','Tadepalligudem','Eluru','Bhimavaram','Palakol','Gudivada',
+        'Nuzvid','Jangareddigudem','Rajam','Srikakulam','Vizianagaram','Vizag','Kakinada',
+        'Rajahmundry','Tanuku','Narsapur','Amalapuram','Pithapuram','Samalkot','Tuni',
+        'Bheemunipatnam','Narsipatnam','Yemmiganur','Adoni','Dhone','Nandyal','Markapur',
+        'Giddalur','Kandukur','Kavali','Atmakur','Prakasam','Piduguralla','Gurazala',
+      ];
+
+      function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+      function randomName() {
+        // 40% chance couple name, 60% single name
+        if (Math.random() < 0.4) {
+          var f1 = rand(FIRST), f2;
+          do { f2 = rand(COUPLE_SECOND); } while (f2 === f1);
+          return f1 + ' & ' + f2;
+        }
+        return rand(FIRST) + ' ' + rand(LAST);
+      }
+
+      function randomAgo() {
+        var n = Math.floor(Math.random() * 59) + 1;
+        if (n < 60) return n + ' min' + (n === 1 ? '' : 's') + ' ago';
+        var h = Math.floor(Math.random() * 11) + 1;
+        return h + ' hr' + (h === 1 ? '' : 's') + ' ago';
+      }
+
+      var _lastCity = '', _lastService = '';
+      function randomBooking() {
+        var name    = randomName();
+        var service, city;
+        // avoid repeating same service or city back-to-back
+        do { service = rand(SERVICES); }   while (service === _lastService);
+        do { city    = rand(CITIES);   }   while (city    === _lastCity);
+        _lastService = service; _lastCity = city;
+        return { name: name, service: service, city: city, ago: randomAgo() };
+      }
+
+      function showBookingToast(b) {
+        var container = document.getElementById('toastContainer');
+        var initial = b.name.trim().charAt(0).toUpperCase();
+        var el = document.createElement('div');
+        el.className = 'toast-booking';
+        el.innerHTML =
+          '<div class="tb-avatar">' + initial + '</div>' +
+          '<div class="tb-body">' +
+            '<div class="tb-name">' + b.name + '</div>' +
+            '<div class="tb-detail">just booked <strong>' + b.service + '</strong></div>' +
+            '<div class="tb-meta">' + b.city + ' &nbsp;·&nbsp; ' + b.ago + '</div>' +
+          '</div>' +
+          '<div class="tb-badge">New</div>' +
+          '<div class="tb-progress"></div>';
+        container.appendChild(el);
+        requestAnimationFrame(function() { requestAnimationFrame(function() { el.classList.add('show'); }); });
+        setTimeout(function() {
+          el.classList.remove('show');
+          setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 450);
+        }, 5500);
+      }
+
+      function nextBooking() {
+        showBookingToast(randomBooking());
+        // next toast in 8–16 seconds
+        setTimeout(nextBooking, 8000 + Math.random() * 8000);
+      }
+
+      // first fires 6s after page load
+      setTimeout(nextBooking, 6000);
+    })();
+
+    // ── WHATSAPP TOAST ──
+    function toggleWaToast() { document.getElementById('waToast').classList.toggle('show'); }
+    function closeWaToast() { document.getElementById('waToast').classList.remove('show'); }
+
+    // ── YOUTUBE LIVE FEED ──
+    (function() {
+      var YT_API_KEY = 'AIzaSyC6ptsiNJC3ko3ryE387gGKK1gvN0ebuxs';
+      var YT_CHANNEL = 'UCNnCdrlX7SU635FrdxTTuMA';
+      var grid = document.getElementById('ytGrid');
+
+      function timeAgo(dateStr) {
+        var diff = Math.floor((Date.now() - new Date(dateStr)) / 1000);
+        if (diff < 60) return diff + 's ago';
+        if (diff < 3600) return Math.floor(diff/60) + 'm ago';
+        if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
+        if (diff < 2592000) return Math.floor(diff/86400) + 'd ago';
+        if (diff < 31536000) return Math.floor(diff/2592000) + 'mo ago';
+        return Math.floor(diff/31536000) + 'y ago';
+      }
+
+      fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=' + YT_CHANNEL + '&order=date&maxResults=50&type=video&key=' + YT_API_KEY)
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (!data.items || !data.items.length) { grid.innerHTML = '<div class="yt-loading">No videos found.</div>'; return; }
+          grid.innerHTML = data.items.map(function(v) {
+            var id    = v.id.videoId;
+            var title = v.snippet.title;
+            var thumb = v.snippet.thumbnails.high ? v.snippet.thumbnails.high.url : v.snippet.thumbnails.medium.url;
+            var date  = timeAgo(v.snippet.publishedAt);
+            return '<a class="yt-card" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">'
+              + '<div class="yt-thumb"><img src="' + thumb + '" alt="' + title.replace(/"/g,'&quot;') + '" loading="lazy" />'
+              + '<div class="yt-play"><svg viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div></div>'
+              + '<div class="yt-info"><div class="yt-title">' + title + '</div><div class="yt-date">' + date + '</div></div>'
+              + '</a>';
+          }).join('');
+        })
+        .catch(function() { grid.innerHTML = '<div class="yt-loading">Could not load videos. <a href="https://www.youtube.com/@meghanadigitals-we1yy" target="_blank" style="color:var(--gold)">Visit our channel →</a></div>'; });
+    })();
+  </script>
+
+</body>
+</html>
